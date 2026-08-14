@@ -1316,6 +1316,17 @@
     transition: background 0.15s, transform 0.15s, box-shadow 0.15s;
   }
   .poster-btn:hover { background: var(--teal-light); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(31,168,160,0.35); }
+  /* ── KEEPSAKE (print-ready) panel ── */
+  .keepsake { margin-top:1.75rem; padding:1.5rem; border:1px solid #dce4ef; border-radius:14px; background:#fff; text-align:left; }
+  .keepsake-h { font-family:'DM Serif Display',serif; font-size:1.2rem; color:#0f1f3d; margin-bottom:0.5rem; }
+  .keepsake-p { font-size:0.9rem; color:#4a5e78; line-height:1.6; margin-bottom:1rem; }
+  .keepsake-actions { display:flex; gap:0.75rem; flex-wrap:wrap; }
+  .keepsake-btn { flex:1 1 auto; border:1px solid #dce4ef; border-radius:50px; padding:0.7rem 1.1rem; font-size:0.9rem; font-weight:600; cursor:pointer; transition:transform 0.15s, box-shadow 0.15s; }
+  .keepsake-btn.light { background:#f7f4ec; color:#0f1f3d; }
+  .keepsake-btn.dark { background:#0f1f3d; color:#fff; }
+  .keepsake-btn:hover { transform:translateY(-1px); box-shadow:0 6px 18px rgba(15,31,61,0.15); }
+  .keepsake-physical { margin-top:1rem; display:flex; align-items:center; justify-content:space-between; gap:0.75rem; flex-wrap:wrap; font-size:0.85rem; color:#4a5e78; }
+  .keepsake-link { background:none; border:none; color:#1fa8a0; font-weight:600; font-size:0.85rem; cursor:pointer; padding:0; }
 </style>
 </head>
 <body>
@@ -1621,6 +1632,18 @@
       <p style="font-size:0.71rem;color:var(--slate);margin-top:0.75rem;">Each row = 1 year · Each square = 1 week · Colors show how your time is proportionally allocated across your remaining life</p>
       <p class="insight-line" id="insight-line" style="display:none"></p>
       <div><button class="poster-btn" onclick="downloadPoster()">⬇ Download my Life in Weeks poster</button></div>
+      <div class="keepsake" id="keepsake">
+        <h3 class="keepsake-h">Make it a keepsake</h3>
+        <p class="keepsake-p">The download above is a phone wallpaper. Want it on your wall? This is a clean, frame-ready print — no logo clutter, no promo line — sized for a 12×18″ print at 300 DPI, in a light gallery finish or the classic dark.</p>
+        <div class="keepsake-actions">
+          <button class="keepsake-btn light" onclick="downloadKeepsake('light')">⬇ Print-ready — Light</button>
+          <button class="keepsake-btn dark" onclick="downloadKeepsake('dark')">⬇ Print-ready — Dark</button>
+        </div>
+        <div class="keepsake-physical">
+          <span>Rather have it printed, framed and posted to you?</span>
+          <button class="keepsake-link" onclick="keepsakeInterest()">See printed &amp; framed options →</button>
+        </div>
+      </div>
       </div>
     </div>
 
@@ -2943,6 +2966,129 @@ function downloadPoster() {
       a.click();
       setTimeout(() => URL.revokeObjectURL(a.href), 1500);
       showToast('✅ Your poster is saved. Set it as your wallpaper.');
+    }, 'image/png');
+  };
+
+  if (document.fonts && document.fonts.ready) { document.fonts.ready.then(draw).catch(draw); }
+  else { draw(); }
+}
+
+// ── LIFE-IN-WEEKS KEEPSAKE (print-ready, ad-free, light or dark) ──────────
+function keepsakeInterest() {
+  // No data collected, nothing charged — an honest placeholder until a print
+  // partner is approved and live.
+  showToast('🖼️ Printed & framed copies are coming soon — the print-ready download above is yours free in the meantime.', 6000);
+}
+
+function downloadKeepsake(theme) {
+  theme = (theme === 'light') ? 'light' : 'dark';
+  const vals = getVals();
+  const expectancy = vals.expectancy, age = vals.age;
+  const remaining = Math.max(expectancy - age, 0);
+  const cols = 52;
+  const totalUnits = Math.round(expectancy * 52);
+  const livedUnits = Math.round(age * 52);
+  const rows = Math.max(1, Math.ceil(totalUnits / cols));
+
+  // Identical weighted seeding to the on-screen grid + free poster
+  const totalH = CATEGORIES.reduce((s, c) => s + (vals[c.id] || 0), 0) || 1;
+  const pool = [];
+  CATEGORIES.forEach(c => {
+    const h = vals[c.id] || 0; if (h < 0.05) return;
+    const n = Math.max(1, Math.round((h / totalH) * 200));
+    for (let k = 0; k < n; k++) pool.push(c.id);
+  });
+  const rnd = seededRand(Math.round(age * 137 + expectancy * 41));
+  for (let i = pool.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); const t = pool[i]; pool[i] = pool[j]; pool[j] = t; }
+  const colorOf = {}; CATEGORIES.forEach(c => colorOf[c.id] = c.color);
+
+  const P = theme === 'light'
+    ? { bg:'#f7f4ec', eyebrow:'#12867f', title:'#0f1f3d', accent:'#1fa8a0', sub:'rgba(15,31,61,0.55)', lived:'#cdd6e4', current:'#1fa8a0', empty:'#e6e0d2', ahead:'#8b7fc4', futureAlpha:0.92, foot:'#0f1f3d', footSoft:'rgba(15,31,61,0.5)' }
+    : { bg:'#0f1f3d', eyebrow:'#2ec4ba', title:'#ffffff', accent:'#2ec4ba', sub:'rgba(255,255,255,0.62)', lived:'#26406b', current:'#2ec4ba', empty:'#1a3260', ahead:'#8b7fc4', futureAlpha:0.82, foot:'#ffffff', footSoft:'rgba(255,255,255,0.45)' };
+
+  showToast('🎨 Rendering your print — this can take a few seconds…', 6000);
+
+  const draw = () => {
+    // 12 × 18 inch at 300 DPI, portrait 2:3
+    const W = 3600, H = 5400, k = W / 1080;
+    const cv = document.createElement('canvas');
+    cv.width = W; cv.height = H;
+    const ctx = cv.getContext('2d');
+
+    ctx.fillStyle = P.bg; ctx.fillRect(0, 0, W, H);
+    if (theme === 'dark') {
+      let g = ctx.createRadialGradient(W * 0.82, 150 * k, 0, W * 0.82, 150 * k, 760 * k);
+      g.addColorStop(0, 'rgba(31,168,160,0.20)'); g.addColorStop(1, 'rgba(31,168,160,0)');
+      ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+      g = ctx.createRadialGradient(W * 0.12, H - 220 * k, 0, W * 0.12, H - 220 * k, 660 * k);
+      g.addColorStop(0, 'rgba(232,164,74,0.08)'); g.addColorStop(1, 'rgba(232,164,74,0)');
+      ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+    }
+
+    const M = 70 * k;
+    ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
+
+    ctx.fillStyle = P.eyebrow; ctx.font = `600 ${22 * k}px "DM Sans", sans-serif`;
+    _spaced(ctx, 'WHERE LIFE GOES', M, 110 * k, 6 * k);
+
+    const name = getName();
+    ctx.fillStyle = P.title; ctx.font = `${64 * k}px "DM Serif Display", serif`;
+    ctx.fillText(name ? `${name}'s life,` : 'My life,', M, 184 * k);
+    ctx.fillStyle = P.accent; ctx.font = `italic ${64 * k}px "DM Serif Display", serif`;
+    ctx.fillText('in weeks', M, 252 * k);
+
+    ctx.fillStyle = P.sub; ctx.font = `300 ${25 * k}px "DM Sans", sans-serif`;
+    ctx.fillText(`${Math.round(age)} years lived  ·  ${remaining.toFixed(0)} years left  ·  each square is one week`, M, 300 * k);
+
+    const gap = 3 * k;
+    const gyTop = 360 * k, gridBottomMax = H - 240 * k;
+    const innerW = W - M * 2;
+    const cellW = Math.floor((innerW - (cols - 1) * gap) / cols);
+    const cellH = Math.floor(((gridBottomMax - gyTop) - (rows - 1) * gap) / rows);
+    const cell = Math.max(6 * k, Math.min(cellW, cellH));
+    const gridW = cols * cell + (cols - 1) * gap;
+    const gx = (W - gridW) / 2, gy = gyTop;
+
+    for (let i = 0; i < totalUnits; i++) {
+      const r = Math.floor(i / cols), c = i % cols;
+      const x = gx + c * (cell + gap), y = gy + r * (cell + gap);
+      const lived = i < livedUnits - 1, current = i === livedUnits - 1;
+      let col, alpha = 1;
+      if (lived) { col = P.lived; alpha = 1; }
+      else if (current) { col = P.current; alpha = 1; }
+      else { const id = pool.length ? pool[(i - livedUnits) % pool.length] : null; col = id ? colorOf[id] : P.empty; alpha = P.futureAlpha; }
+      ctx.globalAlpha = alpha; ctx.fillStyle = col;
+      _rr(ctx, x, y, cell, cell, Math.max(1, cell * 0.18));
+      if (current) {
+        ctx.globalAlpha = 1; ctx.strokeStyle = P.accent; ctx.lineWidth = 2 * k;
+        ctx.beginPath(); ctx.arc(x + cell / 2, y + cell / 2, cell * 1.25, 0, Math.PI * 2); ctx.stroke();
+      }
+    }
+    ctx.globalAlpha = 1;
+
+    // Footer — legend + clean wordmark (no promo line)
+    const legY = H - 150 * k;
+    const leg = [[P.lived, 'Lived'], [P.current, 'This week'], [P.ahead, 'Still ahead']];
+    let lx = M;
+    ctx.font = `400 ${22 * k}px "DM Sans", sans-serif`; ctx.textBaseline = 'middle';
+    leg.forEach(([cc, lab]) => {
+      ctx.fillStyle = cc; _rr(ctx, lx, legY - 9 * k, 18 * k, 18 * k, 4 * k);
+      ctx.fillStyle = P.footSoft; ctx.fillText(lab, lx + 26 * k, legY);
+      lx += 26 * k + ctx.measureText(lab).width + 38 * k;
+    });
+    ctx.textBaseline = 'alphabetic';
+    ctx.textAlign = 'center';
+    ctx.fillStyle = P.foot; ctx.font = `700 ${26 * k}px "DM Sans", sans-serif`;
+    ctx.fillText('wherelifegoes.com', W / 2, H - 70 * k);
+    ctx.textAlign = 'left';
+
+    cv.toBlob(b => {
+      const a = document.createElement('a');
+      a.download = `my-life-in-weeks-${theme}-print.png`;
+      a.href = URL.createObjectURL(b);
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+      showToast('✅ Print-ready poster saved (12×18in · 300 DPI). Print it or frame it.');
     }, 'image/png');
   };
 
