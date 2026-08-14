@@ -1,0 +1,2991 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Where Life Goes — Lifetime Time Allocation Calculator",
+  "url": "https://wherelifegoes.com/",
+  "description": "A free browser-based calculator that shows how your daily habits translate into lifetime time allocation. See how many years of your life you will spend sleeping, working, and on social media.",
+  "applicationCategory": "LifestyleApplication",
+  "operatingSystem": "Any",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "author": {
+    "@type": "Organization",
+    "name": "Where Life Goes"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "Where Life Goes",
+  "url": "https://wherelifegoes.com/",
+  "logo": "https://wherelifegoes.com/icon-512.png",
+  "image": "https://wherelifegoes.com/og-image.png",
+  "email": "hello@wherelifegoes.com",
+  "description": "Where Life Goes is a free, independent calculator that shows how your daily habits translate into lifetime time allocation."
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "Where Life Goes",
+  "url": "https://wherelifegoes.com/",
+  "description": "Free lifetime time allocation calculator and research-backed writing on how we spend our time.",
+  "inLanguage": "en"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How much of your life do you spend sleeping?",
+      "acceptedAnswer": { "@type": "Answer", "text": "At around 8 hours a night — roughly one third of every day — the average person spends approximately 24 to 26 years of their life asleep. The US Bureau of Labor Statistics American Time Use Survey records an average of about 8.8 hours of sleep per day. Sleep is maintenance time, not wasted time: it is when the brain consolidates memory and the body repairs itself." }
+    },
+    {
+      "@type": "Question",
+      "name": "How many years does the average person spend working?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Over a typical 40-year career of full-time hours, the average person spends roughly 80,000 to 90,000 hours working — the equivalent of about 9 to 13 years of waking life. The exact figure depends on weekly hours, career length, and how many years are spent in paid work versus study or caregiving." }
+    },
+    {
+      "@type": "Question",
+      "name": "How much of your life is spent on social media?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Based on the global average of about 2 hours and 21 minutes per day (DataReportal, 2025), the average person will spend roughly 6 to 7 years of their life on social media. Heavy users and teenagers — who average close to 5 hours a day in the US — can accumulate well over 13 years across a lifetime." }
+    },
+    {
+      "@type": "Question",
+      "name": "What is a lifetime time audit?",
+      "acceptedAnswer": { "@type": "Answer", "text": "A lifetime time audit is the process of estimating how you spend a typical day, then projecting those daily habits across your remaining life expectancy to see the cumulative total in years. It turns abstract daily choices — an hour of TV, 30 minutes of scrolling — into concrete lifetime figures, making trade-offs explicit in a way day-to-day life rarely does." }
+    },
+    {
+      "@type": "Question",
+      "name": "How is life expectancy calculated for the calculator?",
+      "acceptedAnswer": { "@type": "Answer", "text": "The calculator uses national average life expectancy figures from the WHO Global Health Observatory and World Bank open data. Your remaining years are estimated as life expectancy minus your current age, then multiplied by 365.25 days to project each daily habit forward. These are population averages and do not account for individual health or circumstances." }
+    },
+    {
+      "@type": "Question",
+      "name": "How much time does the average person spend commuting?",
+      "acceptedAnswer": { "@type": "Answer", "text": "US commuters average around 27 minutes each way, or close to an hour of round-trip travel on working days, according to US Census Bureau data. Across a full career that adds up to roughly one year or more of life spent commuting — time that audiobooks, podcasts, or remote-work days can partly reclaim." }
+    },
+    {
+      "@type": "Question",
+      "name": "What percentage of your life is spent eating?",
+      "acceptedAnswer": { "@type": "Answer", "text": "The average person spends a little over an hour a day eating and drinking — about 1.25 hours according to the BLS American Time Use Survey. Over a lifetime that works out to roughly 4 to 4.5 years, or close to 5 percent of waking life, spent on meals and snacks." }
+    },
+    {
+      "@type": "Question",
+      "name": "How many years of your life do you spend watching TV?",
+      "acceptedAnswer": { "@type": "Answer", "text": "At around 2.6 hours of TV and streaming per day — the US average in the BLS American Time Use Survey — the typical adult spends somewhere between 4 and 8 years of life watching screens, depending on age and viewing habits. It is consistently one of the largest single categories of leisure time." }
+    }
+  ]
+}
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="msvalidate.01" content="2F680BBFA95DF3343A037206CCA1EFC4" />
+<title>Lifetime Time Allocation Calculator | Where Life Goes</title>
+<meta name="description" content="See how much of your life you spend sleeping, working and scrolling — and what you can reclaim. Try the free lifetime time allocation calculator.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://wherelifegoes.com/">
+<link rel="alternate" hreflang="en" href="https://wherelifegoes.com/">
+<link rel="alternate" hreflang="x-default" href="https://wherelifegoes.com/">
+<!-- Open Graph -->
+<meta property="og:title" content="Lifetime Time Allocation Calculator | Where Life Goes">
+<meta property="og:description" content="See how much of your life you spend sleeping, working and scrolling — and what you can reclaim. Try the free lifetime time allocation calculator.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://wherelifegoes.com/">
+<meta property="og:image" content="https://wherelifegoes.com/og-image.png">
+<meta property="og:site_name" content="Where Life Goes">
+<meta property="og:locale" content="en_US">
+<!-- Twitter Card -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Lifetime Time Allocation Calculator | Where Life Goes">
+<meta name="twitter:description" content="See how much of your life you spend sleeping, working and scrolling — and what you can reclaim. Try the free lifetime time allocation calculator.">
+<meta name="twitter:image" content="https://wherelifegoes.com/og-image.png">
+<link rel="icon" type="image/x-icon" href="/favicon.ico">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<meta name="theme-color" content="#0f1f3d">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/icon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-W5N4S3N48K"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-W5N4S3N48K');
+</script>
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5159794081547712" crossorigin="anonymous"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.0/chart.umd.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<style>
+  :root {
+    --navy: #0f1f3d;
+    --navy-mid: #1a3260;
+    --teal: #1fa8a0;
+    --teal-light: #2ec4ba;
+    --teal-pale: #e8f7f6;
+    --amber: #e8a44a;
+    --blush: #e87060;
+    --lavender: #8b7fc4;
+    --sage: #5aab7a;
+    --slate: #7a8aa0;
+    --bg: #f4f6f9;
+    --white: #ffffff;
+    --card: #ffffff;
+    --text: #0f1f3d;
+    --text-soft: #4a5e78;
+    --border: #dce4ef;
+    --radius: 16px;
+    --radius-sm: 8px;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    overflow-x: hidden;
+    font-feature-settings: "kern" 1, "liga" 1;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  /* NAV */
+  nav {
+    background: var(--navy);
+    padding: 0 2rem;
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .logo {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.4rem;
+    color: var(--white);
+    letter-spacing: -0.02em;
+  }
+  .logo span { color: var(--teal-light); }
+  nav p { color: rgba(255,255,255,0.5); font-size: 0.8rem; }
+
+  /* HERO */
+  .hero {
+    background: var(--navy);
+    padding: 5rem 2rem 5rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -60px; left: 50%;
+    transform: translateX(-50%);
+    width: 700px; height: 700px;
+    background: radial-gradient(circle, rgba(31,168,160,0.18) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -100px; right: -100px;
+    width: 400px; height: 400px;
+    background: radial-gradient(circle, rgba(232,164,74,0.08) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-eyebrow {
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--teal-light);
+    margin-bottom: 1.5rem;
+  }
+  .hero h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(2.2rem, 5.5vw, 3.8rem);
+    color: var(--white);
+    line-height: 1.1;
+    margin-bottom: 1.25rem;
+    letter-spacing: -0.02em;
+    max-width: 760px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .hero h1 em { color: var(--teal-light); font-style: italic; }
+  .hero-sub {
+    color: rgba(255,255,255,0.6);
+    font-size: 1.05rem;
+    max-width: 480px;
+    margin: 0 auto 2.5rem;
+    line-height: 1.65;
+    font-weight: 300;
+  }
+
+  /* ROTATING STAT TICKER */
+  .stat-ticker-wrap {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 2.5rem;
+    position: relative;
+    z-index: 1;
+  }
+  .stat-ticker {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: var(--radius);
+    padding: 1.5rem 2.5rem;
+    min-width: 320px;
+    max-width: 440px;
+    text-align: center;
+    overflow: hidden;
+    position: relative;
+    min-height: 80px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .stat-ticker-item {
+    position: absolute;
+    width: 100%;
+    padding: 0 1rem;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.5s ease, transform 0.5s ease;
+    pointer-events: none;
+  }
+  .stat-ticker-item.active {
+    opacity: 1;
+    transform: translateY(0);
+    position: relative;
+    pointer-events: auto;
+  }
+  .stat-ticker-item .big {
+    display: block;
+    font-family: 'DM Serif Display', serif;
+    font-size: 2.6rem;
+    color: var(--teal-light);
+    line-height: 1;
+    margin-bottom: 0.3rem;
+  }
+  .stat-ticker-item .label {
+    color: rgba(255,255,255,0.6);
+    font-size: 0.85rem;
+  }
+  .ticker-dots {
+    display: flex;
+    justify-content: center;
+    gap: 6px;
+    margin-top: 0.75rem;
+  }
+  .ticker-dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.25);
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+  .ticker-dot.active { background: var(--teal-light); }
+
+  .cta-group {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.6rem;
+  }
+  .cta-btn {
+    background: var(--teal);
+    color: var(--white);
+    border: none;
+    padding: 1rem 2.5rem;
+    border-radius: 50px;
+    font-size: 1rem;
+    font-weight: 600;
+    font-family: 'DM Sans', sans-serif;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .cta-btn:hover { background: var(--teal-light); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(31,168,160,0.4); }
+  .cta-btn svg { width: 18px; height: 18px; }
+  .cta-trust {
+    font-size: 0.76rem;
+    color: rgba(255,255,255,0.35);
+    letter-spacing: 0.04em;
+  }
+
+  /* INTRO BAND — tighter than the hero, to pull the reader straight in */
+  .intro-band {
+    background: var(--white);
+    border-bottom: 1px solid var(--border);
+    padding: 1.5rem 2rem;
+  }
+  .intro-inner { max-width: 820px; margin: 0 auto; }
+  .intro-lead {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.25rem;
+    color: var(--navy);
+    letter-spacing: -0.02em;
+    margin-bottom: 0.85rem;
+  }
+  .intro-steps {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.55rem 2.25rem;
+  }
+  .intro-steps li {
+    font-size: 0.95rem;
+    color: var(--text-soft);
+    line-height: 1.45;
+    display: flex;
+    align-items: baseline;
+    gap: 0.55rem;
+    flex: 0 1 auto;
+    max-width: 360px;
+  }
+  .intro-num {
+    font-family: 'DM Serif Display', serif;
+    font-style: italic;
+    font-size: 1.05rem;
+    color: var(--teal);
+  }
+
+  /* MAIN LAYOUT */
+  main { max-width: 900px; margin: 0 auto; padding: 2rem 1.5rem 4rem; }
+
+  /* SECTION LABEL */
+  .section-label {
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--teal);
+    margin-bottom: 0.5rem;
+  }
+  .section-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: 2rem;
+    color: var(--navy);
+    margin-bottom: 0.5rem;
+    letter-spacing: -0.02em;
+  }
+  .section-sub { color: var(--text-soft); font-size: 0.92rem; margin-bottom: 2rem; line-height: 1.5; }
+
+  /* CARD */
+  .card {
+    background: var(--card);
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+    padding: 2rem;
+    margin-bottom: 1.5rem;
+  }
+
+  /* DEMOGRAPHICS */
+  .demo-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.25rem;
+    margin-bottom: 2rem;
+  }
+  @media(max-width:500px) { .demo-grid { grid-template-columns: 1fr; } }
+  .field label {
+    display: block;
+    font-size: 0.78rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--text-soft);
+    margin-bottom: 0.5rem;
+  }
+  .field input, .field select {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius-sm);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 1rem;
+    color: var(--text);
+    background: var(--white);
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  .field input:focus, .field select:focus { border-color: var(--teal); }
+
+  /* SLIDER GROUPS */
+  .group-title {
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--navy-mid);
+    margin: 1.75rem 0 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+  }
+  .group-title::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+  .slider-row {
+    display: grid;
+    grid-template-columns: 160px 1fr 72px;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1.1rem;
+  }
+  @media(max-width:520px) {
+    .slider-row { grid-template-columns: 1fr; gap: 0.3rem; margin-bottom: 1.6rem; }
+    .slider-row .slider-val { text-align: left; }
+  }
+  .slider-label {
+    font-size: 0.88rem;
+    font-weight: 500;
+    color: var(--text);
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+  }
+  .slider-label .dot {
+    width: 10px; height: 10px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+  input[type=range] {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 100%;
+    height: 6px;
+    border-radius: 3px;
+    background: var(--border);
+    outline: none;
+    cursor: pointer;
+    touch-action: pan-y;
+  }
+  input[type=range]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 24px; height: 24px;
+    border-radius: 50%;
+    background: var(--teal);
+    border: 2px solid var(--white);
+    box-shadow: 0 1px 6px rgba(31,168,160,0.4);
+    cursor: pointer;
+    transition: transform 0.15s;
+  }
+  input[type=range]::-webkit-slider-thumb:hover { transform: scale(1.15); }
+  input[type=range]::-moz-range-thumb {
+    width: 24px; height: 24px;
+    border-radius: 50%;
+    background: var(--teal);
+    border: 2px solid var(--white);
+    box-shadow: 0 1px 6px rgba(31,168,160,0.4);
+    cursor: pointer;
+  }
+  @media (max-width: 768px) {
+    input[type=range] { height: 8px; }
+    input[type=range]::-webkit-slider-thumb { width: 32px; height: 32px; }
+    input[type=range]::-moz-range-thumb { width: 32px; height: 32px; }
+  }
+  .slider-val {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--navy);
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* TOTAL BAR */
+  .total-bar-wrap {
+    background: var(--bg);
+    border-radius: var(--radius-sm);
+    padding: 1rem 1.25rem;
+    margin-top: 1.5rem;
+  }
+  .total-bar-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 0.6rem;
+  }
+  .total-bar-label { font-size: 0.8rem; font-weight: 600; color: var(--text-soft); }
+  .total-bar-num {
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--navy);
+    font-variant-numeric: tabular-nums;
+  }
+  .total-bar-num.over { color: var(--blush); }
+  .bar-track {
+    height: 10px;
+    background: var(--border);
+    border-radius: 5px;
+    overflow: hidden;
+  }
+  .bar-fill {
+    height: 100%;
+    border-radius: 5px;
+    background: linear-gradient(90deg, var(--teal) 0%, var(--teal-light) 100%);
+    transition: width 0.4s cubic-bezier(.4,0,.2,1);
+  }
+  .bar-fill.over { background: linear-gradient(90deg, var(--blush), #e84040); }
+  .warning-msg {
+    color: var(--blush);
+    font-size: 0.82rem;
+    margin-top: 0.5rem;
+    font-weight: 500;
+    display: none;
+  }
+  .warning-msg.show { display: block; }
+  .misc-note { font-size: 0.78rem; color: var(--slate); margin-top: 0.4rem; }
+
+  /* SUBMIT */
+  .submit-wrap { text-align: center; margin-top: 2rem; }
+  .submit-btn {
+    background: var(--navy);
+    color: var(--white);
+    border: none;
+    padding: 1rem 3rem;
+    border-radius: 50px;
+    font-size: 1rem;
+    font-weight: 600;
+    font-family: 'DM Sans', sans-serif;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .submit-btn:hover { background: var(--navy-mid); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(15,31,61,0.2); }
+  .submit-trust {
+    font-size: 0.75rem;
+    color: var(--slate);
+    margin-top: 0.6rem;
+  }
+
+  /* RESULTS */
+  #results { display: none; }
+  #results.visible { display: block; animation: fadeUp 0.5s ease forwards; }
+  @keyframes fadeUp { from { opacity:0; transform: translateY(24px); } to { opacity:1; transform:translateY(0); } }
+
+  /* TABS */
+  .tabs {
+    display: flex;
+    gap: 0.5rem;
+    margin-bottom: 1.5rem;
+    background: var(--white);
+    border-radius: 50px;
+    padding: 4px;
+    border: 1px solid var(--border);
+    width: fit-content;
+    flex-wrap: wrap;
+  }
+  .tab-btn {
+    padding: 0.5rem 1.25rem;
+    border-radius: 50px;
+    border: none;
+    background: transparent;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.88rem;
+    font-weight: 500;
+    color: var(--text-soft);
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .tab-btn.active {
+    background: var(--navy);
+    color: var(--white);
+  }
+
+  /* DAY VIEW */
+  .day-grid {
+    display: grid;
+    grid-template-columns: 1fr 280px;
+    gap: 2rem;
+    align-items: center;
+  }
+  @media(max-width:620px) { .day-grid { grid-template-columns: 1fr; } }
+  .chart-wrap { position: relative; }
+  .chart-center {
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%,-50%);
+    text-align: center;
+    pointer-events: none;
+  }
+  .chart-center strong {
+    display: block;
+    font-family: 'DM Serif Display', serif;
+    font-size: 2rem;
+    color: var(--navy);
+  }
+  .chart-center span { font-size: 0.75rem; color: var(--slate); }
+  .legend { list-style: none; }
+  .legend li {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.4rem 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 0.88rem;
+  }
+  .legend li:last-child { border-bottom: none; }
+  .legend-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+  .legend-name { flex: 1; color: var(--text); }
+  .legend-val { font-weight: 600; color: var(--navy); font-variant-numeric: tabular-nums; }
+  .legend-pct { color: var(--slate); font-size: 0.8rem; width: 36px; text-align: right; }
+
+  /* LIFETIME STATS */
+  .stat-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 1rem;
+  }
+  .stat-card {
+    background: var(--bg);
+    border-radius: var(--radius-sm);
+    padding: 1.1rem 1.25rem;
+    border: 1px solid var(--border);
+    animation: fadeUp 0.4s ease forwards;
+    animation-delay: calc(var(--i) * 0.06s);
+    opacity: 0;
+  }
+  .stat-icon { font-size: 1.3rem; margin-bottom: 0.4rem; }
+  .stat-years {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.8rem;
+    color: var(--navy);
+    line-height: 1;
+    margin-bottom: 0.2rem;
+  }
+  .stat-name { font-size: 0.8rem; font-weight: 600; color: var(--text-soft); text-transform: uppercase; letter-spacing: 0.06em; }
+  .stat-compare { font-size: 0.76rem; color: var(--slate); margin-top: 0.3rem; line-height: 1.3; }
+
+  /* LIFETIME BAR */
+  .lifetime-bar-wrap { margin-top: 2rem; }
+  .lifetime-bar-label { font-size: 0.78rem; color: var(--text-soft); margin-bottom: 0.5rem; font-weight: 500; }
+  .lifetime-bar {
+    height: 28px;
+    border-radius: 6px;
+    overflow: hidden;
+    display: flex;
+    margin-bottom: 0.4rem;
+  }
+  .lb-seg {
+    height: 100%;
+    transition: width 0.6s cubic-bezier(.4,0,.2,1);
+    position: relative;
+  }
+  .lb-seg:hover::after {
+    content: attr(data-tip);
+    position: absolute;
+    top: -32px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--navy);
+    color: #fff;
+    font-size: 0.72rem;
+    padding: 3px 8px;
+    border-radius: 4px;
+    white-space: nowrap;
+    z-index: 10;
+  }
+
+  /* WHATIF */
+  .whatif-row {
+    border-bottom: 1px solid var(--border);
+    padding: 1.25rem 0;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 1rem;
+    align-items: center;
+  }
+  .whatif-row:last-child { border-bottom: none; }
+  .whatif-name { font-weight: 600; font-size: 0.95rem; margin-bottom: 0.2rem; }
+  .whatif-desc { font-size: 0.83rem; color: var(--text-soft); line-height: 1.4; }
+  .whatif-save {
+    text-align: right;
+    flex-shrink: 0;
+  }
+  .whatif-hours {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.5rem;
+    color: var(--teal);
+  }
+  .whatif-unit { font-size: 0.75rem; color: var(--slate); }
+  .whatif-input-row { display: flex; align-items: center; gap: 0.6rem; margin-top: 0.5rem; }
+  .whatif-input-row label { font-size: 0.78rem; color: var(--slate); }
+  .whatif-input-row input[type=range] { width: 120px; touch-action: pan-y; }
+  .whatif-input-row span { font-size: 0.82rem; font-weight: 600; color: var(--navy); min-width: 40px; }
+  @media (max-width: 768px) {
+    .whatif-input-row input[type=range] { width: 160px; }
+  }
+  .affiliate-tag {
+    display: inline-block;
+    margin-top: 0.5rem;
+    background: var(--teal-pale);
+    color: var(--teal);
+    font-size: 0.75rem;
+    font-weight: 600;
+    padding: 3px 10px;
+    border-radius: 20px;
+    cursor: default;
+    text-decoration: none;
+  }
+
+  /* SHARE */
+  .share-bar {
+    display: flex;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+    margin-top: 1.5rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--border);
+  }
+  .share-btn {
+    padding: 0.55rem 1.1rem;
+    border-radius: 50px;
+    border: 1.5px solid var(--border);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.82rem;
+    font-weight: 500;
+    cursor: pointer;
+    background: var(--white);
+    color: var(--text);
+    transition: all 0.15s;
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+  }
+  .share-btn:hover { border-color: var(--teal); color: var(--teal); }
+
+  /* FOOTER */
+  footer {
+    background: var(--navy);
+    color: rgba(255,255,255,0.45);
+    text-align: center;
+    padding: 2rem;
+    font-size: 0.78rem;
+    line-height: 1.7;
+  }
+  footer a { color: rgba(255,255,255,0.6); }
+
+  /* WELCOME BACK BANNER */
+  .welcome-banner {
+    background: var(--navy);
+    color: var(--white);
+    padding: 0.9rem 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    font-size: 0.88rem;
+    flex-wrap: wrap;
+    animation: slideDown 0.4s ease forwards;
+  }
+  @keyframes slideDown { from { transform: translateY(-100%); opacity:0; } to { transform:translateY(0); opacity:1; } }
+  .welcome-banner strong { color: var(--teal-light); }
+  .welcome-banner-btns { display: flex; gap: 0.6rem; }
+  .wb-btn {
+    padding: 0.4rem 1rem;
+    border-radius: 20px;
+    border: none;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.82rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .wb-btn-primary { background: var(--teal); color: #fff; }
+  .wb-btn-primary:hover { background: var(--teal-light); }
+  .wb-btn-ghost { background: rgba(255,255,255,0.1); color: rgba(255,255,255,0.8); }
+  .wb-btn-ghost:hover { background: rgba(255,255,255,0.18); }
+
+  /* SCREENSHOT CARD */
+  #share-card {
+    background: var(--navy);
+    border-radius: var(--radius);
+    padding: 2rem;
+    color: var(--white);
+    position: relative;
+    overflow: hidden;
+  }
+  #share-card::before {
+    content:'';
+    position:absolute;
+    top:-80px; right:-80px;
+    width:280px; height:280px;
+    background: radial-gradient(circle, rgba(31,168,160,0.2) 0%, transparent 70%);
+    pointer-events:none;
+  }
+  .sc-header { display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:1.5rem; }
+  .sc-logo { font-family:'DM Serif Display',serif; font-size:1.2rem; color:#fff; }
+  .sc-logo span { color:var(--teal-light); }
+  .sc-tagline { font-size:0.7rem; color:rgba(255,255,255,0.4); margin-top:2px; }
+  .sc-headline { font-family:'DM Serif Display',serif; font-size:1.5rem; line-height:1.2; margin-bottom:0.3rem; }
+  .sc-sub { font-size:0.78rem; color:rgba(255,255,255,0.55); margin-bottom:1.5rem; }
+  .sc-stats { display:grid; grid-template-columns:repeat(3,1fr); gap:0.75rem; margin-bottom:1.5rem; }
+  .sc-stat { background:rgba(255,255,255,0.07); border-radius:10px; padding:0.75rem; }
+  .sc-stat-val { font-family:'DM Serif Display',serif; font-size:1.6rem; color:var(--teal-light); line-height:1; }
+  .sc-stat-unit { font-size:0.65rem; color:rgba(255,255,255,0.5); }
+  .sc-stat-name { font-size:0.72rem; color:rgba(255,255,255,0.7); margin-top:0.2rem; font-weight:500; }
+  .sc-bar { height:12px; border-radius:6px; overflow:hidden; display:flex; margin-bottom:1rem; }
+  .sc-bar-seg { height:100%; }
+  .sc-url { font-size:0.7rem; color:rgba(255,255,255,0.3); text-align:right; }
+
+  /* TOAST */
+  .toast {
+    position: fixed;
+    bottom: 2rem;
+    left: 50%;
+    transform: translateX(-50%) translateY(80px);
+    background: var(--navy);
+    color: var(--white);
+    padding: 0.75rem 1.5rem;
+    border-radius: 50px;
+    font-size: 0.88rem;
+    font-weight: 500;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.25);
+    transition: transform 0.3s cubic-bezier(.4,0,.2,1);
+    z-index: 999;
+    white-space: nowrap;
+  }
+  .toast.show { transform: translateX(-50%) translateY(0); }
+
+  /* SCREENSHOT BUTTON */
+  .screenshot-btn {
+    background: var(--teal-pale);
+    color: var(--teal);
+    border: 1.5px solid var(--teal);
+    padding: 0.55rem 1.1rem;
+    border-radius: 50px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.82rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s;
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+  }
+  .screenshot-btn:hover { background: var(--teal); color: #fff; }
+
+  .divider { height: 1px; background: var(--border); margin: 2.5rem 0; }
+
+  /* BLOG SECTION */
+  .blog-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 1.25rem;
+    margin-top: 1.5rem;
+  }
+  .blog-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.5rem;
+    text-decoration: none;
+    display: block;
+    transition: all 0.2s;
+  }
+  .blog-card:hover {
+    border-color: var(--teal);
+    transform: translateY(-3px);
+    box-shadow: 0 8px 24px rgba(31,168,160,0.12);
+  }
+  .blog-card-tag {
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--teal);
+    margin-bottom: 0.6rem;
+  }
+  .blog-card h3 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.15rem;
+    color: var(--navy);
+    line-height: 1.3;
+    margin-bottom: 0.6rem;
+    letter-spacing: -0.01em;
+  }
+  .blog-card p {
+    font-size: 0.85rem;
+    color: var(--text-soft);
+    line-height: 1.6;
+    margin-bottom: 1rem;
+  }
+  .blog-card-link { font-size: 0.82rem; font-weight: 600; color: var(--teal); }
+
+  /* NEW badge */
+  .blog-card-new {
+    display: inline-block;
+    background: var(--teal);
+    color: #fff;
+    font-size: 0.62rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 2px 7px;
+    border-radius: 20px;
+    margin-left: 0.4rem;
+    vertical-align: middle;
+    position: relative;
+    top: -1px;
+  }
+
+  /* COMPARE TAB */
+  .compare-row {
+    display: grid;
+    grid-template-columns: 140px 1fr auto;
+    gap: 1rem;
+    align-items: center;
+    padding: 1rem 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .compare-row:last-child { border-bottom: none; }
+  .compare-label { font-size: 0.88rem; font-weight: 500; color: var(--text); display: flex; align-items: center; gap: 0.4rem; }
+  .compare-bars { display: flex; flex-direction: column; gap: 4px; }
+  .compare-bar-wrap { display: flex; align-items: center; gap: 0.5rem; }
+  .compare-bar-track { flex: 1; height: 8px; background: var(--border); border-radius: 4px; overflow: hidden; }
+  .compare-bar-fill { height: 100%; border-radius: 4px; transition: width 0.5s cubic-bezier(.4,0,.2,1); }
+  .compare-bar-you { background: var(--teal); }
+  .compare-bar-avg { background: var(--slate); opacity: 0.5; }
+  .compare-bar-lbl { font-size: 0.72rem; color: var(--slate); width: 28px; flex-shrink: 0; }
+  .compare-bar-val { font-size: 0.75rem; font-weight: 600; color: var(--navy); width: 36px; text-align: right; font-variant-numeric: tabular-nums; }
+  .compare-verdict {
+    text-align: right;
+    flex-shrink: 0;
+    min-width: 90px;
+  }
+  .compare-pct { font-family: 'DM Serif Display', serif; font-size: 1.3rem; line-height: 1; }
+  .compare-pct.higher { color: var(--blush); }
+  .compare-pct.lower { color: var(--sage); }
+  .compare-pct.same { color: var(--slate); }
+  .compare-verdict-lbl { font-size: 0.7rem; color: var(--slate); }
+  @media(max-width:520px) { .compare-row { grid-template-columns: 1fr; } .compare-verdict { text-align: left; } }
+
+  /* CURIOSITY HOOK */
+  .curiosity-hook {
+    background: linear-gradient(135deg, var(--navy) 0%, var(--navy-mid) 100%);
+    border-radius: var(--radius);
+    padding: 1.5rem 2rem;
+    margin-bottom: 2rem;
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+  }
+  .curiosity-hook-icon {
+    font-size: 2rem;
+    flex-shrink: 0;
+  }
+  .curiosity-hook-text strong {
+    display: block;
+    color: var(--white);
+    font-size: 0.95rem;
+    font-weight: 600;
+    margin-bottom: 0.25rem;
+  }
+  .curiosity-hook-text span {
+    color: rgba(255,255,255,0.55);
+    font-size: 0.82rem;
+    line-height: 1.5;
+  }
+
+  /* LIFE IN WEEKS GRID */
+  .grid-controls {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-bottom: 1.25rem;
+  }
+  .grid-view-toggle {
+    display: flex;
+    gap: 0.4rem;
+    background: var(--bg);
+    border-radius: 50px;
+    padding: 3px;
+    border: 1px solid var(--border);
+  }
+  .gv-btn {
+    padding: 0.35rem 0.9rem;
+    border-radius: 50px;
+    border: none;
+    background: transparent;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.8rem;
+    font-weight: 500;
+    color: var(--text-soft);
+    cursor: pointer;
+    transition: all 0.18s;
+  }
+  .gv-btn.active { background: var(--navy); color: #fff; }
+  .grid-summary { display: flex; gap: 1.5rem; flex-wrap: wrap; }
+  .grid-summary-item { text-align: center; }
+  .grid-summary-val {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.4rem;
+    color: var(--navy);
+    line-height: 1;
+  }
+  .grid-summary-lbl { font-size: 0.7rem; color: var(--slate); text-transform: uppercase; letter-spacing: 0.08em; }
+  .life-grid-outer { display: flex; gap: 10px; align-items: flex-start; }
+  .year-labels-col { flex-shrink: 0; width: 26px; position: relative; }
+  .year-lbl {
+    position: absolute;
+    font-size: 0.6rem;
+    color: var(--slate);
+    line-height: 1;
+    right: 0;
+    transform: translateY(-50%);
+    pointer-events: none;
+  }
+  .life-grid-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; flex: 1; }
+  .life-grid { display: grid; gap: 2px; width: fit-content; }
+  .lgc {
+    width: 10px;
+    height: 10px;
+    border-radius: 2px;
+    cursor: pointer;
+    transition: transform 0.1s, opacity 0.3s;
+    flex-shrink: 0;
+  }
+  .lgc:hover { transform: scale(1.9); z-index: 5; position: relative; }
+  .lgc.lived { background: #1a3260; }
+  .lgc.current {
+    background: var(--teal);
+    position: relative;
+    z-index: 2;
+    animation: gridpulse 2s ease-in-out infinite;
+  }
+  @keyframes gridpulse {
+    0%, 100% { box-shadow: 0 0 0 1px rgba(46,196,186,0.5); }
+    50% { box-shadow: 0 0 0 5px rgba(46,196,186,0.2); }
+  }
+  .life-grid.months .lgc { width: 20px; height: 20px; border-radius: 3px; }
+  .grid-info-bar {
+    margin-top: 1rem;
+    padding: 0.85rem 1.1rem;
+    background: var(--bg);
+    border-radius: var(--radius-sm);
+    font-size: 0.84rem;
+    color: var(--text-soft);
+    min-height: 2.6rem;
+    line-height: 1.65;
+    border: 1px solid var(--border);
+    transition: border-color 0.2s, background 0.2s;
+  }
+  .grid-info-bar.highlighted { background: var(--teal-pale); border-color: var(--teal); }
+  .grid-info-bar strong { color: var(--navy); }
+  .grid-info-bar em { color: var(--teal); font-style: normal; font-weight: 600; }
+  .grid-cat-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 1.25rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--border);
+  }
+  .gcat-item {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    padding: 5px 11px 5px 8px;
+    border-radius: 20px;
+    cursor: pointer;
+    border: 1px solid var(--border);
+    background: var(--white);
+    transition: all 0.15s;
+    user-select: none;
+  }
+  .gcat-item:hover, .gcat-item.active {
+    border-color: var(--teal);
+    box-shadow: 0 2px 10px rgba(31,168,160,0.13);
+    transform: translateY(-1px);
+  }
+  .gcat-swatch { width: 10px; height: 10px; border-radius: 2px; flex-shrink: 0; }
+  .gcat-name { font-size: 0.78rem; font-weight: 600; color: var(--navy); }
+  .gcat-weeks { font-size: 0.7rem; color: var(--slate); margin-left: 1px; }
+  .grid-state-guide {
+    display: flex;
+    gap: 1.25rem;
+    flex-wrap: wrap;
+    margin-top: 1rem;
+  }
+  .gsg-item { display: flex; align-items: center; gap: 5px; font-size: 0.71rem; color: var(--slate); }
+  .gsg-dot { width: 10px; height: 10px; border-radius: 2px; flex-shrink: 0; }
+</style>
+<style>
+  /* ── VIRAL FEATURES ───────────────────────────────────────────── */
+  .result-hook {
+    background: linear-gradient(135deg, var(--navy) 0%, var(--navy-mid) 100%);
+    color: #fff;
+    border-radius: 14px 14px 4px 14px;
+    padding: 1.5rem 1.75rem;
+    margin-bottom: 1rem;
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.4rem;
+    line-height: 1.3;
+    letter-spacing: -0.01em;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+  .result-hook .hook-text { flex: 1 1 320px; }
+  .result-hook em { color: var(--teal-light); font-style: italic; }
+  .hook-tweet {
+    flex-shrink: 0;
+    background: var(--teal);
+    color: #fff;
+    border: none;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 600;
+    padding: 0.6rem 1.1rem;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: background 0.15s, transform 0.15s;
+  }
+  .hook-tweet:hover { background: var(--teal-light); transform: translateY(-2px); }
+  .live-row {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+    margin-bottom: 1.5rem;
+    padding: 0 0.25rem;
+  }
+  .live-toggle { display: inline-flex; align-items: center; gap: 0.45rem; font-size: 0.82rem; color: var(--text-soft); cursor: pointer; user-select: none; }
+  .live-toggle input { width: 16px; height: 16px; accent-color: var(--teal); cursor: pointer; }
+  .live-readout { font-variant-numeric: tabular-nums; font-size: 0.9rem; color: var(--navy); font-weight: 600; min-height: 1.2em; }
+  .live-readout .lr-num { font-family: 'DM Serif Display', serif; font-size: 1.05rem; color: var(--teal); }
+  .live-readout .lr-faint { color: var(--slate); font-weight: 400; }
+  .share-name {
+    padding: 0.5rem 0.9rem;
+    border: 1.5px solid var(--border);
+    border-radius: 999px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.85rem;
+    color: var(--text);
+    outline: none;
+    max-width: 180px;
+    transition: border-color 0.15s;
+  }
+  .share-name:focus { border-color: var(--teal); }
+  .compare-sting {
+    background: var(--navy);
+    color: #fff;
+    border-radius: 12px;
+    padding: 1.1rem 1.35rem;
+    margin-bottom: 1.5rem;
+    font-size: 0.95rem;
+    line-height: 1.55;
+  }
+  .compare-sting strong { color: var(--teal-light); }
+  .email-capture {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1rem 1.25rem;
+    margin-top: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+  }
+  .email-capture form { display: flex; gap: 0.5rem; flex: 1 1 280px; flex-wrap: wrap; margin: 0; }
+  .email-capture input[type=email] { flex: 1 1 180px; padding: 0.55rem 0.9rem; border: 1.5px solid var(--border); border-radius: 999px; font-family: 'DM Sans', sans-serif; font-size: 0.85rem; outline: none; }
+  .email-capture input[type=email]:focus { border-color: var(--teal); }
+  .email-capture input[type=submit] { background: var(--navy); color: #fff; border: none; padding: 0.55rem 1.2rem; border-radius: 999px; font-family: 'DM Sans', sans-serif; font-size: 0.85rem; font-weight: 600; cursor: pointer; }
+  .email-capture .ec-label { font-size: 0.85rem; color: var(--text-soft); flex-basis: 100%; }
+
+  /* ── INSIGHT LINE ─────────────────────────────────────────────── */
+  .insight-line {
+    margin-top: 1.25rem;
+    padding-top: 1.1rem;
+    border-top: 1px solid var(--border);
+    font-size: 0.95rem;
+    line-height: 1.6;
+    color: var(--slate);
+    font-style: italic;
+    animation: insightIn 0.6s ease both;
+  }
+  @keyframes insightIn { from { opacity: 0; } to { opacity: 1; } }
+
+  /* ── MODE TOGGLE (Standard | Trade-off) ───────────────────────── */
+  .mode-toggle {
+    display: inline-flex;
+    gap: 0.4rem;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 4px;
+    margin-bottom: 1.5rem;
+  }
+  .mode-btn {
+    padding: 0.45rem 1.15rem;
+    border-radius: 999px;
+    border: none;
+    background: transparent;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--text-soft);
+    cursor: pointer;
+    transition: all 0.18s;
+  }
+  .mode-btn.active { background: var(--navy); color: #fff; }
+
+  /* ── TRADE-OFF VIEW ───────────────────────────────────────────── */
+  .trade-intro { font-size: 0.95rem; color: var(--text-soft); line-height: 1.55; margin-bottom: 1.25rem; max-width: 560px; }
+  .trade-anchor-row { display: flex; align-items: center; gap: 0.6rem; flex-wrap: wrap; margin-bottom: 1.25rem; }
+  .trade-anchor-row label { font-size: 0.9rem; font-weight: 600; color: var(--navy); }
+  .trade-anchor-row select {
+    padding: 0.55rem 0.9rem;
+    border: 1.5px solid var(--teal);
+    border-radius: 8px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.95rem;
+    color: var(--navy);
+    background: var(--white);
+    outline: none;
+    font-weight: 600;
+  }
+  .trade-headline {
+    background: var(--navy);
+    color: #fff;
+    border-radius: 12px;
+    padding: 1.1rem 1.35rem;
+    margin-bottom: 1.25rem;
+    font-size: 0.98rem;
+    line-height: 1.55;
+  }
+  .trade-headline strong { color: var(--teal-light); }
+  .trade-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.85rem 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .trade-row:last-child { border-bottom: none; }
+  .trade-cat { display: flex; align-items: center; gap: 0.6rem; font-size: 0.92rem; color: var(--text); }
+  .trade-dot { width: 11px; height: 11px; border-radius: 3px; flex-shrink: 0; }
+  .trade-cost { text-align: right; flex-shrink: 0; font-family: 'DM Serif Display', serif; font-size: 1.25rem; color: var(--navy); white-space: nowrap; }
+  .trade-cost span { font-family: 'DM Sans', sans-serif; font-size: 0.72rem; color: var(--slate); font-weight: 400; display: block; line-height: 1.2; }
+
+  /* ── LIFE-IN-WEEKS POSTER ─────────────────────────────────────── */
+  .poster-btn {
+    margin-top: 1.25rem;
+    background: var(--teal);
+    color: #fff;
+    border: none;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 600;
+    padding: 0.75rem 1.4rem;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: background 0.15s, transform 0.15s, box-shadow 0.15s;
+  }
+  .poster-btn:hover { background: var(--teal-light); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(31,168,160,0.35); }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">Where <span>Life Goes</span></div>
+  <p>Where does your life actually go?</p>
+</nav>
+
+<!-- WELCOME BACK BANNER (injected by JS if localStorage found) -->
+<div id="welcome-banner" style="display:none"></div>
+
+<!-- HERO -->
+<section class="hero" id="top">
+  <p class="hero-eyebrow">Free Life Time Allocation Calculator</p>
+  <h1>You'll spend 26 years asleep.<br><em>See where the rest goes.</em></h1>
+  <p class="hero-sub">One life, and most of it is already spoken for. This free calculator shows where your hours, years and decades actually go — and what you can still change.</p>
+
+  <!-- ROTATING STAT TICKER -->
+  <div class="stat-ticker-wrap">
+    <div>
+      <div class="stat-ticker">
+        <div class="stat-ticker-item active">
+          <span class="big">26 yrs</span>
+          <span class="label">The average person will spend asleep in their lifetime</span>
+        </div>
+        <div class="stat-ticker-item">
+          <span class="big">6.4 yrs</span>
+          <span class="label">The average person will spend on social media in their lifetime</span>
+        </div>
+        <div class="stat-ticker-item">
+          <span class="big">13 yrs</span>
+          <span class="label">The average person will spend working in their lifetime</span>
+        </div>
+        <div class="stat-ticker-item">
+          <span class="big">4.3 yrs</span>
+          <span class="label">The average person will spend watching TV in their lifetime</span>
+        </div>
+      </div>
+      <div class="ticker-dots">
+        <div class="ticker-dot active" onclick="goTicker(0)"></div>
+        <div class="ticker-dot" onclick="goTicker(1)"></div>
+        <div class="ticker-dot" onclick="goTicker(2)"></div>
+        <div class="ticker-dot" onclick="goTicker(3)"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="cta-group">
+    <button class="cta-btn" onclick="document.getElementById('audit-form').scrollIntoView({behavior:'smooth'})">
+      <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+      See Where My Life Goes
+    </button>
+    <span class="cta-trust">Free · No sign-up · All calculations stay on your device</span>
+  </div>
+</section>
+
+<!-- INTRO BAND -->
+<div class="intro-band">
+  <div class="intro-inner">
+    <p class="intro-lead">Three ways to look at the same 24&nbsp;hours.</p>
+    <ol class="intro-steps">
+      <li><span class="intro-num">i.</span> Your day, broken down to the minute.</li>
+      <li><span class="intro-num">ii.</span> Those same habits, projected across the years you have left.</li>
+      <li><span class="intro-num">iii.</span> What changing one of them actually buys back.</li>
+    </ol>
+  </div>
+</div>
+
+<!-- FORM -->
+<main>
+  <section id="audit-form">
+    <p class="section-label">Step 1 — Your Profile</p>
+    <h2 class="section-title">A little about you</h2>
+    <p class="section-sub">We use your age and country to calculate your remaining life expectancy and lifetime projections.</p>
+
+    <div class="card">
+      <div class="demo-grid">
+        <div class="field">
+          <label for="age">Your current age</label>
+          <input type="number" id="age" value="32" min="1" max="100" oninput="update()">
+        </div>
+        <div class="field">
+          <label for="country">Country</label>
+          <select id="country" onchange="update()">
+            <option value="80.9">🌍 World average (73.3 yrs)</option>
+            <option value="78.8">🇿🇦 South Africa (64.6 yrs)</option>
+            <option value="78.8" selected>🇺🇸 United States (78.8 yrs)</option>
+            <option value="82.1">🇬🇧 United Kingdom (82.1 yrs)</option>
+            <option value="83.3">🇦🇺 Australia (83.3 yrs)</option>
+            <option value="84.3">🇯🇵 Japan (84.3 yrs)</option>
+            <option value="83.0">🇩🇪 Germany (83.0 yrs)</option>
+            <option value="82.9">🇫🇷 France (82.9 yrs)</option>
+            <option value="82.5">🇨🇦 Canada (82.5 yrs)</option>
+            <option value="73.3">🌍 Global average (73.3 yrs)</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- SLIDERS -->
+      <p class="group-title">😴 Essentials</p>
+
+      <div class="slider-row">
+        <div class="slider-label"><span class="dot" style="background:#4f7cff"></span>Sleep</div>
+        <input type="range" id="sleep" min="0" max="16" step="0.25" value="8" oninput="update()">
+        <div class="slider-val" id="v-sleep">8h 0m</div>
+      </div>
+      <div class="slider-row">
+        <div class="slider-label"><span class="dot" style="background:#74a0f5"></span>Eating &amp; Drinking</div>
+        <input type="range" id="eating" min="0" max="5" step="0.25" value="1" oninput="update()">
+        <div class="slider-val" id="v-eating">1h 0m</div>
+      </div>
+      <div class="slider-row">
+        <div class="slider-label"><span class="dot" style="background:#9ab8f5"></span>Personal Hygiene</div>
+        <input type="range" id="hygiene" min="0" max="3" step="0.25" value="0.75" oninput="update()">
+        <div class="slider-val" id="v-hygiene">0h 45m</div>
+      </div>
+
+      <p class="group-title">💼 Work</p>
+      <div class="slider-row">
+        <div class="slider-label"><span class="dot" style="background:#e8a44a"></span>Work / Study</div>
+        <input type="range" id="work" min="0" max="16" step="0.25" value="7.5" oninput="update()">
+        <div class="slider-val" id="v-work">7h 30m</div>
+      </div>
+      <div class="slider-row">
+        <div class="slider-label"><span class="dot" style="background:#f5c37a"></span>Commuting</div>
+        <input type="range" id="commute" min="0" max="5" step="0.25" value="1" oninput="update()">
+        <div class="slider-val" id="v-commute">1h 0m</div>
+      </div>
+
+      <p class="group-title">🏡 Household</p>
+      <div class="slider-row">
+        <div class="slider-label"><span class="dot" style="background:#5aab7a"></span>Cooking / Meal Prep</div>
+        <input type="range" id="cooking" min="0" max="5" step="0.25" value="1" oninput="update()">
+        <div class="slider-val" id="v-cooking">1h 0m</div>
+      </div>
+      <div class="slider-row">
+        <div class="slider-label"><span class="dot" style="background:#82c99c"></span>Cleaning / Chores</div>
+        <input type="range" id="chores" min="0" max="4" step="0.25" value="0.5" oninput="update()">
+        <div class="slider-val" id="v-chores">0h 30m</div>
+      </div>
+      <div class="slider-row">
+        <div class="slider-label"><span class="dot" style="background:#a8d9b8"></span>Childcare / Pets</div>
+        <input type="range" id="childcare" min="0" max="8" step="0.25" value="0" oninput="update()">
+        <div class="slider-val" id="v-childcare">0h 0m</div>
+      </div>
+
+      <p class="group-title">🎬 Leisure</p>
+      <div class="slider-row">
+        <div class="slider-label"><span class="dot" style="background:#e87060"></span>Social Media</div>
+        <input type="range" id="social" min="0" max="8" step="0.25" value="2" oninput="update()">
+        <div class="slider-val" id="v-social">2h 0m</div>
+      </div>
+      <div class="slider-row">
+        <div class="slider-label"><span class="dot" style="background:#f59080"></span>TV / Streaming</div>
+        <input type="range" id="tv" min="0" max="10" step="0.25" value="1" oninput="update()">
+        <div class="slider-val" id="v-tv">1h 0m</div>
+      </div>
+      <div class="slider-row">
+        <div class="slider-label"><span class="dot" style="background:#8b7fc4"></span>Exercise / Sport</div>
+        <input type="range" id="exercise" min="0" max="4" step="0.25" value="0.5" oninput="update()">
+        <div class="slider-val" id="v-exercise">0h 30m</div>
+      </div>
+      <div class="slider-row">
+        <div class="slider-label"><span class="dot" style="background:#b0a8de"></span>Reading</div>
+        <input type="range" id="reading" min="0" max="4" step="0.25" value="0.25" oninput="update()">
+        <div class="slider-val" id="v-reading">0h 15m</div>
+      </div>
+      <div class="slider-row">
+        <div class="slider-label"><span class="dot" style="background:#d4cff0"></span>Hobbies</div>
+        <input type="range" id="hobbies" min="0" max="6" step="0.25" value="0.5" oninput="update()">
+        <div class="slider-val" id="v-hobbies">0h 30m</div>
+      </div>
+
+      <!-- TOTAL BAR -->
+      <div class="total-bar-wrap">
+        <div class="total-bar-header">
+          <span class="total-bar-label">Daily total</span>
+          <span class="total-bar-num" id="total-display">24.0 / 24h</span>
+        </div>
+        <div class="bar-track">
+          <div class="bar-fill" id="bar-fill" style="width:100%"></div>
+        </div>
+        <p class="warning-msg" id="warning">⚠ Total exceeds 24 hours — please adjust your sliders.</p>
+        <p class="misc-note">Unaccounted / free time: <strong id="misc-display">0h 0m</strong></p>
+      </div>
+
+      <div class="submit-wrap">
+        <button class="submit-btn" onclick="showResults()">Show Where My Life Goes →</button>
+        <p class="submit-trust">All calculations happen in your browser. Nothing is stored or shared.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- RESULTS -->
+  <section id="results" class="mt2">
+    <p class="section-label">Your Results</p>
+    <h2 class="section-title">Here's where your life goes</h2>
+    <p class="section-sub">Based on your inputs and your country's life expectancy data.</p>
+
+    <!-- VIRAL: shareable sentence + live mortality clock -->
+    <div class="result-hook" id="result-hook"></div>
+    <div class="live-row">
+      <label class="live-toggle">
+        <input type="checkbox" id="live-mode" onchange="toggleLiveMode()">
+        <span>Live mode</span>
+      </label>
+      <span class="live-readout" id="live-readout" aria-live="polite"></span>
+    </div>
+
+    <div class="tabs">
+      <button class="tab-btn active" onclick="showTab('day',this)">Your Day</button>
+      <button class="tab-btn" onclick="showTab('lifetime',this)">Your Lifetime</button>
+      <button class="tab-btn" onclick="showTab('grid',this)">Life in Weeks</button>
+      <button class="tab-btn" onclick="showTab('whatif',this)">What If?</button>
+      <button class="tab-btn" onclick="showTab('compare',this)">How Do You Compare?</button>
+    </div>
+
+    <!-- TAB: DAY -->
+    <div id="tab-day" class="card">
+      <div class="day-grid">
+        <div class="chart-wrap">
+          <canvas id="dayChart" width="260" height="260"></canvas>
+          <div class="chart-center">
+            <strong>24h</strong>
+            <span>your day</span>
+          </div>
+        </div>
+        <ul class="legend" id="day-legend"></ul>
+      </div>
+    </div>
+
+    <!-- TAB: LIFETIME -->
+    <div id="tab-lifetime" class="card" style="display:none">
+      <div class="stat-grid" id="lifetime-stats"></div>
+      <div class="lifetime-bar-wrap">
+        <p class="lifetime-bar-label">Your lifetime at a glance — <span id="remaining-years-label"></span> years remaining</p>
+        <div class="lifetime-bar" id="lifetime-bar"></div>
+      </div>
+    </div>
+
+    <!-- TAB: WHATIF -->
+    <div id="tab-whatif" class="card" style="display:none">
+      <p style="font-size:0.9rem;color:var(--text-soft);margin-bottom:1.5rem;line-height:1.5;">Drag a slider to see what you could reclaim. Small changes compound dramatically over a lifetime.</p>
+      <div id="whatif-rows"></div>
+    </div>
+
+    <!-- TAB: GRID -->
+    <div id="tab-grid" class="card" style="display:none">
+      <div class="mode-toggle">
+        <button class="mode-btn active" id="mode-standard" onclick="setGridMode('standard')">Standard view</button>
+        <button class="mode-btn" id="mode-trade" onclick="setGridMode('trade')">Trade-off view</button>
+      </div>
+
+      <div id="trade-view" style="display:none">
+        <p class="trade-intro">Pick the one thing you'd protect at all costs. Everything else gets priced in <em>its</em> currency.</p>
+        <div class="trade-anchor-row">
+          <label for="trade-anchor">I'd protect my time for</label>
+          <select id="trade-anchor" onchange="buildTradeoff()"></select>
+        </div>
+        <div class="trade-headline" id="trade-headline"></div>
+        <div id="trade-rows"></div>
+        <p style="font-size:0.71rem;color:var(--slate);margin-top:1rem;">Time is one-for-one: an hour not spent here is an hour that could be spent there. Figures use your remaining years at your current habits.</p>
+      </div>
+
+      <div id="standard-view">
+      <div class="grid-controls">
+        <div>
+          <div class="grid-view-toggle">
+            <button class="gv-btn active" onclick="setGridView('weeks',this)">Weeks</button>
+            <button class="gv-btn" onclick="setGridView('months',this)">Months</button>
+          </div>
+        </div>
+        <div class="grid-summary">
+          <div class="grid-summary-item">
+            <div class="grid-summary-val" id="grid-lived">—</div>
+            <div class="grid-summary-lbl" id="grid-lived-lbl">weeks lived</div>
+          </div>
+          <div class="grid-summary-item">
+            <div class="grid-summary-val" id="grid-remaining">—</div>
+            <div class="grid-summary-lbl" id="grid-remaining-lbl">weeks remaining</div>
+          </div>
+          <div class="grid-summary-item">
+            <div class="grid-summary-val" id="grid-pct">—</div>
+            <div class="grid-summary-lbl">of life elapsed</div>
+          </div>
+        </div>
+      </div>
+      <div class="life-grid-outer">
+        <div class="year-labels-col" id="year-labels-col"></div>
+        <div class="life-grid-scroll">
+          <div id="life-grid" class="life-grid"></div>
+        </div>
+      </div>
+      <div class="grid-info-bar" id="grid-info-bar">Hover any square to inspect it. <strong>Hover a category below</strong> to see every week of that activity light up across your life.</div>
+      <div class="grid-cat-legend" id="grid-cat-legend"></div>
+      <div class="grid-state-guide">
+        <div class="gsg-item"><div class="gsg-dot" style="background:#1a3260"></div> Already lived</div>
+        <div class="gsg-item"><div class="gsg-dot" style="background:var(--teal);box-shadow:0 0 0 2px rgba(46,196,186,0.4)"></div> Current week</div>
+        <div class="gsg-item"><div class="gsg-dot" style="background:#8b7fc4;opacity:0.75"></div> Future — coloured by time allocation</div>
+      </div>
+      <p style="font-size:0.71rem;color:var(--slate);margin-top:0.75rem;">Each row = 1 year · Each square = 1 week · Colors show how your time is proportionally allocated across your remaining life</p>
+      <p class="insight-line" id="insight-line" style="display:none"></p>
+      <div><button class="poster-btn" onclick="downloadPoster()">⬇ Download my Life in Weeks poster</button></div>
+      </div>
+    </div>
+
+    <!-- TAB: COMPARE -->
+    <div id="tab-compare" class="card" style="display:none">
+      <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem;margin-bottom:1.5rem;">
+        <div>
+          <p style="font-size:0.9rem;color:var(--text-soft);line-height:1.5;">See how your daily habits compare to the national average. Data from the BLS American Time Use Survey (2024) and OECD Time Use Database.</p>
+        </div>
+        <div class="field" style="min-width:200px;">
+          <label for="compare-country" style="font-size:0.75rem;font-weight:600;text-transform:uppercase;letter-spacing:0.08em;color:var(--text-soft);display:block;margin-bottom:0.4rem;">Compare against</label>
+          <select id="compare-country" onchange="buildCompare()" style="width:100%;padding:0.6rem 0.9rem;border:1.5px solid var(--border);border-radius:8px;font-family:'DM Sans',sans-serif;font-size:0.9rem;color:var(--text);background:var(--white);outline:none;">
+            <option value="global">🌍 Global average (OECD)</option>
+            <option value="us" selected>🇺🇸 United States (BLS 2024)</option>
+            <option value="uk">🇬🇧 United Kingdom</option>
+            <option value="au">🇦🇺 Australia</option>
+            <option value="de">🇩🇪 Germany</option>
+            <option value="fr">🇫🇷 France</option>
+            <option value="jp">🇯🇵 Japan</option>
+            <option value="ca">🇨🇦 Canada</option>
+          </select>
+        </div>
+      </div>
+      <div id="compare-rows"></div>
+      <p style="font-size:0.72rem;color:var(--slate);margin-top:1.5rem;">Sources: US Bureau of Labor Statistics American Time Use Survey 2024; OECD Time Use Database. Country averages are population-level daily averages across all days including weekends.</p>
+    </div>
+
+    <!-- SHARE -->
+    <div class="share-bar">
+      <span style="font-size:0.82rem;color:var(--slate);align-self:center;">Share your result:</span>
+      <input id="share-name" class="share-name" type="text" maxlength="24" placeholder="Your name (optional)" oninput="onNameInput()" aria-label="Your name for the share card (optional)">
+      <button class="screenshot-btn" onclick="captureScreenshot()">📸 Save image</button>
+      <button class="share-btn" onclick="copyImage()">📋 Copy image</button>
+      <button class="share-btn" onclick="shareTwitter()">𝕏 Post to X</button>
+      <button class="share-btn" onclick="shareLinkedIn()">in LinkedIn</button>
+      <button class="share-btn" onclick="copyLink()">🔗 Copy link</button>
+    </div>
+    <div class="email-capture" id="email-capture" style="display:none"></div>
+
+    <!-- HIDDEN SHARE CARD (captured by html2canvas) -->
+    <div style="position:fixed;left:-9999px;top:0;width:600px;">
+      <div id="share-card">
+        <div class="sc-header">
+          <div>
+            <div class="sc-logo">Where <span>Life Goes</span></div>
+            <div class="sc-tagline">wherelifegoes.com</div>
+          </div>
+          <div style="font-size:0.75rem;color:rgba(255,255,255,0.35);text-align:right;">My Life Audit<br>wherelifegoes.com</div>
+        </div>
+        <div class="sc-headline" id="sc-headline">I spend 26.3 years of my life asleep.</div>
+        <div class="sc-sub" id="sc-sub">Here's the full breakdown of my remaining 46.8 years.</div>
+        <div class="sc-stats" id="sc-stats"></div>
+        <div class="sc-bar" id="sc-bar"></div>
+        <div class="sc-url">Generate yours at wherelifegoes.com</div>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- CONTENT -->
+  <div class="divider"></div>
+  <section>
+    <p class="section-label">About This Calculator</p>
+    <h2 class="section-title">About this lifetime time allocation calculator</h2>
+    <p style="color:var(--text-soft);line-height:1.75;font-size:0.94rem;max-width:620px;">
+      <strong>Where Life Goes</strong> is a free lifetime time calculator that turns the way you spend an ordinary day into the way you spend a life. Most of us think about time in hours — an hour of TV here, half an hour of scrolling there — but rarely stop to ask what those hours add up to across decades. This tool does that arithmetic for you, showing how much of your life you spend sleeping, working, commuting, eating, and on social media, all the way out to your full life expectancy.
+    </p>
+    <h3 style="font-size:1.05rem;font-weight:600;color:var(--navy);margin:1.75rem 0 0.5rem;">Where the data comes from</h3>
+    <p style="color:var(--text-soft);line-height:1.75;font-size:0.94rem;max-width:620px;">
+      The daily averages used for comparison are drawn from the <strong>US Bureau of Labor Statistics American Time Use Survey (ATUS)</strong> and the <strong>OECD Time Use Database</strong> — the two most authoritative records of how people actually spend their days. Life expectancy figures come from the <strong>WHO Global Health Observatory</strong> and <strong>World Bank open data</strong>, updated annually. Together they let the calculator ground your personal numbers in real population data rather than guesswork.
+    </p>
+    <h3 style="font-size:1.05rem;font-weight:600;color:var(--navy);margin:1.75rem 0 0.5rem;">What "lifetime time allocation" means and why it matters</h3>
+    <p style="color:var(--text-soft);line-height:1.75;font-size:0.94rem;max-width:620px;">
+      Time allocation is simply how your finite hours are distributed across the things you do. Seen one day at a time, the split feels harmless. Projected across a lifetime, it becomes one of the most honest pictures of a life you can get: the hours spent sleeping over a lifetime can approach 26 years, and a years-spent-working calculation often runs to a decade or more of waking life. Seeing those totals side by side makes the trade-offs explicit — and that clarity, more than any productivity hack, is what tends to change behaviour.
+    </p>
+    <h3 style="font-size:1.05rem;font-weight:600;color:var(--navy);margin:1.75rem 0 0.5rem;">A note on methodology</h3>
+    <p style="color:var(--text-soft);line-height:1.75;font-size:0.94rem;max-width:620px;">
+      Your remaining life is estimated as <em>(life expectancy − current age) × 365.25 days</em>, and each daily habit is multiplied across that span. The lifetime totals are projections that assume your <em>current</em> habits stay constant — a simplification, since life changes, but a useful one for comparison. Every calculation happens entirely in your browser; no data is ever stored or sent to a server. Use the "What If?" tab to model how small, sustained adjustments compound into years over a lifetime.
+    </p>
+  </section>
+
+  <div class="divider"></div>
+  <section>
+    <p class="section-label">From the Blog</p>
+    <h2 class="section-title">Go deeper</h2>
+    <p class="section-sub">Explore the research and thinking behind how we spend our time. <a href="/blog" style="color:var(--teal);font-weight:600;">Browse all articles →</a></p>
+    <div class="blog-grid">
+      <a class="blog-card" href="/blog/sleepmaxxing">
+        <div class="blog-card-tag">Sleep &amp; Trends · 7 min read <span class="blog-card-new">New</span></div>
+        <h3>Sleepmaxxing: What Actually Works (and What to Skip)</h3>
+        <p>TikTok's biggest sleep trend, rated by the science — what genuinely works, what's hype, and the one hack doctors warn against.</p>
+        <span class="blog-card-link">Read the article →</span>
+      </a>
+      <a class="blog-card" href="/blog/bed-rotting">
+        <div class="blog-card-tag">Sleep &amp; Trends · 6 min read</div>
+        <h3>Bed Rotting: How Much of Your Life Will You Spend in Bed?</h3>
+        <p>TikTok's favourite form of rest, by the numbers. You'll spend about a third of your life in bed — and one rot-day a month adds up to over a year.</p>
+        <span class="blog-card-link">Read the article →</span>
+      </a>
+      <a class="blog-card" href="/blog/how-much-of-your-life-is-left">
+        <div class="blog-card-tag">Time &amp; Mortality · 7 min read</div>
+        <h3>How Much of Your Life Is Already Gone? The Maths Most People Avoid</h3>
+        <p>The average life passes its halfway mark around age 37 — and only about 24 years of a whole life are genuinely free. Here's the arithmetic most people skip.</p>
+        <span class="blog-card-link">Read the article →</span>
+      </a>
+      <a class="blog-card" href="/blog/how-much-of-your-life-do-you-spend-exercising">
+        <div class="blog-card-tag">Exercise · 6 min read</div>
+        <h3>How Much of Your Life Do You Spend Exercising? The Numbers Are Humbling</h3>
+        <p>The average person spends about 3 minutes a day exercising. That's less time than it takes to make a coffee. Here's the surprisingly good deal hiding in that number.</p>
+        <span class="blog-card-link">Read the article →</span>
+      </a>
+      <a class="blog-card" href="/blog/how-much-of-your-life-do-you-spend-sleeping">
+        <div class="blog-card-tag">Sleep · 5 min read</div>
+        <h3>How Much of Your Life Do You Spend Sleeping? The Real Numbers</h3>
+        <p>The average person will spend around 26 years of their life asleep. Here's what that number really means — and why it's not something to feel bad about.</p>
+        <span class="blog-card-link">Read the article →</span>
+      </a>
+      <a class="blog-card" href="/blog/how-to-do-a-personal-time-audit">
+        <div class="blog-card-tag">Time Management · 6 min read</div>
+        <h3>How to Do a Personal Time Audit (And Why It Might Surprise You)</h3>
+        <p>Most of us have a rough idea of how we spend our days. A time audit shows you the reality — and the gap is almost always eye-opening.</p>
+        <span class="blog-card-link">Read the guide →</span>
+      </a>
+      <a class="blog-card" href="/blog/how-many-years-do-you-spend-on-social-media">
+        <div class="blog-card-tag">Social Media · 7 min read</div>
+        <h3>How Many Years of Your Life Do You Spend on Social Media?</h3>
+        <p>The average person will spend over 6 years scrolling. As courts find platforms were built to be addictive, here's what the numbers really mean.</p>
+        <span class="blog-card-link">Read the article →</span>
+      </a>
+      <a class="blog-card" href="/blog/hobbies-good-use-of-time">
+        <div class="blog-card-tag">Lifestyle · 6 min read</div>
+        <h3>Hobbies Aren't a Waste of Time. They Might Be the Point.</h3>
+        <p>Science tracked 93,000 people across 16 countries for 8 years. Turns out spending time on things you enjoy isn't a guilty pleasure — it's one of the better investments you can make.</p>
+        <span class="blog-card-link">Read the article →</span>
+      </a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p style="max-width:520px;margin:0 auto 0.9rem;color:rgba(255,255,255,0.6);">Where Life Goes started as a spreadsheet for working out how many summers I had left. It got a little out of hand.</p>
+  <p>© 2026 Where Life Goes · <a href="/blog">Blog</a> · <a href="/days-alive">Days alive</a> · <a href="/about">About</a> · <a href="/privacy">Privacy Policy</a> · <a href="/terms">Terms of Use</a> · <a href="/affiliate-disclosure">Affiliate Disclosure</a></p>
+  <p style="margin-top:0.4rem;">Some links on this site are affiliate links. We may earn a small commission at no cost to you.</p>
+  <p style="margin-top:0.4rem;">Life expectancy data: WHO Global Health Observatory · OECD Time Use Survey</p>
+</footer>
+
+<div class="toast" id="toast"></div>
+
+<script>
+// ── DATA ──────────────────────────────────────────────────────────────
+const CATEGORIES = [
+  { id:'sleep',     label:'Sleep',           color:'#4f7cff', icon:'😴', compare: h => `${(h/8760*10).toFixed(1)}x around the earth at walking pace` },
+  { id:'eating',    label:'Eating',          color:'#74a0f5', icon:'🍽️', compare: h => `${Math.round(h/0.5)} meals eaten` },
+  { id:'hygiene',   label:'Personal hygiene',color:'#9ab8f5', icon:'🚿', compare: h => `${Math.round(h)} hours of hot showers` },
+  { id:'work',      label:'Work / Study',    color:'#e8a44a', icon:'💼', compare: h => `${Math.round(h/2000)} full careers worked` },
+  { id:'commute',   label:'Commuting',       color:'#f5c37a', icon:'🚗', compare: h => `enough to drive ${Math.round(h*100).toLocaleString()} km` },
+  { id:'cooking',   label:'Cooking',         color:'#5aab7a', icon:'👨‍🍳', compare: h => `${Math.round(h/0.5)} home-cooked meals prepared` },
+  { id:'chores',    label:'Cleaning / Chores',color:'#82c99c',icon:'🧹', compare: h => `${Math.round(h)} loads of laundry (approx)` },
+  { id:'childcare', label:'Childcare / Pets',color:'#a8d9b8', icon:'👶', compare: h => `a labour of love` },
+  { id:'social',    label:'Social Media',    color:'#e87060', icon:'📱', compare: h => `${Math.round(h/10)} novels worth of reading time` },
+  { id:'tv',        label:'TV / Streaming',  color:'#f59080', icon:'📺', compare: h => `${Math.round(h/2)} feature films watched` },
+  { id:'exercise',  label:'Exercise',        color:'#8b7fc4', icon:'🏃', compare: h => `${Math.round(h*6)} km run (avg pace)` },
+  { id:'reading',   label:'Reading',         color:'#b0a8de', icon:'📚', compare: h => `${Math.round(h/7)} books read` },
+  { id:'hobbies',   label:'Hobbies',         color:'#d4cff0', icon:'🎨', compare: h => `time for genuine joy` },
+];
+
+const WHATIF_SCENARIOS = [
+  { id:'social', label:'Cut social media by 30 min/day', delta:0.5, affiliate:'Try Opal screen-time focus app →', tip:'You could spend that time reading — enough for 18 extra books a year.' },
+  { id:'tv',     label:'Watch 1 fewer hour of TV daily', delta:1,   affiliate:'Try Audible free for 30 days →', tip:'Redirect this to a skill, side project, or connecting with people.' },
+  { id:'commute',label:'Work from home 2 days/week',     delta:0.4, affiliate:'Try Audible for your commute →', tip:'On the days you do commute, audiobooks or podcasts turn dead time into growth.' },
+  { id:'sleep',  label:'Optimise sleep (same quality, 30 min less)', delta:0.5, affiliate:'Try Calm sleep stories →', tip:'Better sleep quality, not less sleep, is the goal. Track with a sleep app.' },
+];
+
+// ── STATE ─────────────────────────────────────────────────────────────
+let dayChart = null;
+
+function getVals() {
+  const vals = {};
+  CATEGORIES.forEach(c => { vals[c.id] = parseFloat(document.getElementById(c.id).value); });
+  vals.age = parseFloat(document.getElementById('age').value) || 30;
+  vals.expectancy = parseFloat(document.getElementById('country').value) || 78.8;
+  return vals;
+}
+
+function fmtHM(h) {
+  const hh = Math.floor(h);
+  const mm = Math.round((h - hh) * 60);
+  return `${hh}h ${mm}m`;
+}
+
+function fmtYears(h) {
+  return (h / 8766).toFixed(1);
+}
+
+// ── TICKER ────────────────────────────────────────────────────────────
+let tickerIdx = 0;
+const tickerItems = document.querySelectorAll('.stat-ticker-item');
+const tickerDots = document.querySelectorAll('.ticker-dot');
+
+function goTicker(idx) {
+  tickerItems[tickerIdx].classList.remove('active');
+  tickerDots[tickerIdx].classList.remove('active');
+  tickerIdx = idx;
+  tickerItems[tickerIdx].classList.add('active');
+  tickerDots[tickerIdx].classList.add('active');
+}
+
+setInterval(() => {
+  goTicker((tickerIdx + 1) % tickerItems.length);
+}, 3500);
+
+// ── LIVE UPDATE ────────────────────────────────────────────────────────
+function update() {
+  const vals = getVals();
+  let total = 0;
+  CATEGORIES.forEach(c => {
+    total += vals[c.id];
+    document.getElementById('v-' + c.id).textContent = fmtHM(vals[c.id]);
+  });
+
+  const pct = Math.min(total / 24 * 100, 100);
+  const fill = document.getElementById('bar-fill');
+  const displayEl = document.getElementById('total-display');
+  const warn = document.getElementById('warning');
+  const misc = document.getElementById('misc-display');
+
+  fill.style.width = pct + '%';
+  displayEl.textContent = total.toFixed(2) + ' / 24h';
+
+  if (total > 24) {
+    fill.classList.add('over');
+    displayEl.classList.add('over');
+    warn.classList.add('show');
+    misc.textContent = '—';
+  } else {
+    fill.classList.remove('over');
+    displayEl.classList.remove('over');
+    warn.classList.remove('show');
+    misc.textContent = fmtHM(24 - total);
+  }
+
+  if (document.getElementById('results').classList.contains('visible')) liveRefresh();
+}
+
+// ── SHOW RESULTS ──────────────────────────────────────────────────────
+const MISC_CAT = { id:'misc', label:'Free / Unaccounted', color:'#c8d4e8', icon:'✨', compare: h=>'Time that is truly yours' };
+
+function renderResults(opts) {
+  opts = opts || {};
+  const vals = getVals();
+  let total = 0;
+  CATEGORIES.forEach(c => total += vals[c.id]);
+  const misc = Math.max(24 - total, 0);
+  const allVals = { ...vals, misc };
+
+  buildDayChart([...CATEGORIES, MISC_CAT], allVals);
+  buildLifetime([...CATEGORIES, MISC_CAT], allVals);
+  buildWhatIf(vals);
+  buildHook(vals);
+  maybeShowEmailCapture();
+
+  document.getElementById('results').classList.add('visible');
+  if (opts.scroll) setTimeout(() => document.getElementById('results').scrollIntoView({ behavior:'smooth', block:'start' }), 100);
+  if (opts.track) {
+    saveToStorage();
+    gtag('event', 'calculator_complete', { 'event_category': 'engagement', 'event_label': 'life_audit_submitted' });
+  }
+}
+
+// Lightweight live refresh while sliders move — no whatif rebuild, no scroll, no tracking
+function liveRefresh() {
+  const vals = getVals();
+  let total = 0;
+  CATEGORIES.forEach(c => total += vals[c.id]);
+  const allVals = { ...vals, misc: Math.max(24 - total, 0) };
+  buildDayChart([...CATEGORIES, MISC_CAT], allVals);
+  buildLifetime([...CATEGORIES, MISC_CAT], allVals);
+  buildHook(vals);
+}
+
+// The hero/submit button: render, scroll to results, count it as a completion
+function showResults() {
+  renderResults({ scroll: true, track: true });
+}
+
+// ── DAY CHART ─────────────────────────────────────────────────────────
+function buildDayChart(cats, vals) {
+  const labels = cats.map(c => c.label);
+  const data = cats.map(c => vals[c.id] || 0);
+  const colors = cats.map(c => c.color);
+
+  const legend = document.getElementById('day-legend');
+  legend.innerHTML = '';
+  cats.forEach(c => {
+    const h = vals[c.id] || 0;
+    if (h === 0) return;
+    const pct = (h / 24 * 100).toFixed(0);
+    legend.innerHTML += `<li>
+      <span class="legend-dot" style="background:${c.color}"></span>
+      <span class="legend-name">${c.label}</span>
+      <span class="legend-val">${fmtHM(h)}</span>
+      <span class="legend-pct">${pct}%</span>
+    </li>`;
+  });
+
+  if (dayChart) {
+    dayChart.data.labels = labels;
+    dayChart.data.datasets[0].data = data;
+    dayChart.data.datasets[0].backgroundColor = colors;
+    dayChart.update('none');
+    return;
+  }
+  const ctx = document.getElementById('dayChart').getContext('2d');
+  dayChart = new Chart(ctx, {
+    type: 'doughnut',
+    data: { labels, datasets: [{ data, backgroundColor: colors, borderWidth: 2, borderColor: '#fff', hoverOffset: 8 }] },
+    options: {
+      cutout: '62%',
+      plugins: { legend: { display: false }, tooltip: {
+        callbacks: { label: ctx => ` ${ctx.label}: ${fmtHM(ctx.raw)} (${(ctx.raw/24*100).toFixed(0)}%)` }
+      }},
+      animation: { animateRotate: true, duration: 700 }
+    }
+  });
+}
+
+// ── LIFETIME ──────────────────────────────────────────────────────────
+function buildLifetime(cats, vals) {
+  const age = vals.age;
+  const expectancy = vals.expectancy;
+  const remaining = Math.max(expectancy - age, 0);
+
+  document.getElementById('remaining-years-label').textContent = remaining.toFixed(1);
+
+  const statsEl = document.getElementById('lifetime-stats');
+  statsEl.innerHTML = '';
+  cats.forEach((c, i) => {
+    const h = vals[c.id] || 0;
+    if (h === 0) return;
+    const lifetimeH = h * 365.25 * remaining;
+    const years = fmtYears(lifetimeH);
+    const compare = c.compare ? c.compare(lifetimeH) : '';
+    statsEl.innerHTML += `<div class="stat-card" style="--i:${i}">
+      <div class="stat-icon">${c.icon || '⏱'}</div>
+      <div class="stat-years">${years}<span style="font-size:1rem;color:var(--slate)"> yrs</span></div>
+      <div class="stat-name">${c.label}</div>
+      <div class="stat-compare">${compare}</div>
+    </div>`;
+  });
+
+  // Stacked bar
+  const bar = document.getElementById('lifetime-bar');
+  bar.innerHTML = '';
+  const totalH = cats.reduce((s,c) => s + (vals[c.id]||0), 0);
+  cats.forEach(c => {
+    const h = vals[c.id] || 0;
+    if (h === 0) return;
+    const w = (h / totalH * 100).toFixed(2);
+    const yrs = fmtYears(h * 365.25 * remaining);
+    bar.innerHTML += `<div class="lb-seg" data-tip="${c.label}: ${yrs} yrs" style="width:${w}%;background:${c.color}"></div>`;
+  });
+}
+
+// ── WHAT IF ───────────────────────────────────────────────────────────
+function buildWhatIf(vals) {
+  const age = vals.age;
+  const expectancy = parseFloat(document.getElementById('country').value);
+  const remaining = Math.max(expectancy - age, 0);
+  const el = document.getElementById('whatif-rows');
+  el.innerHTML = '';
+
+  WHATIF_SCENARIOS.forEach(sc => {
+    const annualH = sc.delta * 365.25;
+    const lifetimeH = sc.delta * 365.25 * remaining;
+    const lifetimeYrs = fmtYears(lifetimeH);
+    el.innerHTML += `<div class="whatif-row">
+      <div>
+        <div class="whatif-name">${sc.label}</div>
+        <div class="whatif-input-row">
+          <label>Reduce by:</label>
+          <input type="range" min="0.25" max="3" step="0.25" value="${sc.delta}"
+            oninput="updateWI(this,'wi-h-${sc.id}','wi-y-${sc.id}',${remaining})">
+          <span id="wi-h-${sc.id}">${fmtHM(sc.delta)}/day</span>
+        </div>
+        <div class="whatif-desc" style="margin-top:0.4rem;">${sc.tip}</div>
+        <span class="affiliate-tag">${sc.affiliate}</span>
+      </div>
+      <div class="whatif-save">
+        <div class="whatif-hours" id="wi-y-${sc.id}">${lifetimeYrs}</div>
+        <div class="whatif-unit">years reclaimed</div>
+        <div style="font-size:0.75rem;color:var(--slate);margin-top:0.2rem;">${Math.round(annualH)} hrs/year</div>
+      </div>
+    </div>`;
+  });
+}
+
+function updateWI(slider, hId, yId, remaining) {
+  const delta = parseFloat(slider.value);
+  const annualH = delta * 365.25;
+  const lifetimeH = delta * 365.25 * remaining;
+  document.getElementById(hId).textContent = fmtHM(delta) + '/day';
+  document.getElementById(yId).textContent = fmtYears(lifetimeH);
+}
+
+// ── TABS ──────────────────────────────────────────────────────────────
+function showTab(name, btn) {
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  ['day','lifetime','whatif','compare','grid'].forEach(t => {
+    document.getElementById('tab-' + t).style.display = (t === name) ? '' : 'none';
+  });
+  if (name === 'compare') buildCompare();
+  if (name === 'grid') buildLifeGrid();
+}
+
+// ── LIFE IN WEEKS — NUCLEAR EDITION ───────────────────────────────────
+let currentGridView = 'weeks';
+let activeHighlightCat = null;
+
+function setGridView(view, btn) {
+  currentGridView = view;
+  document.querySelectorAll('.gv-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  buildLifeGrid();
+}
+
+function seededRand(seed) {
+  let s = (seed ^ 0xdeadbeef) >>> 0;
+  return () => {
+    s ^= s << 13; s ^= s >> 17; s ^= s << 5;
+    return (s >>> 0) / 0xffffffff;
+  };
+}
+
+function buildLifeGrid() {
+  const vals = getVals();
+  const age = vals.age;
+  const expectancy = vals.expectancy;
+  const isWeeks = currentGridView === 'weeks';
+  const cols = isWeeks ? 52 : 12;
+  const unitsPerYear = isWeeks ? 52 : 12;
+  const unitName = isWeeks ? 'week' : 'month';
+  const unitDays = isWeeks ? 7 : 30.44;
+  const cellPx = isWeeks ? 10 : 20;
+  const gapPx = 2;
+
+  const totalUnits = Math.round(expectancy * unitsPerYear);
+  const livedUnits = Math.round(age * unitsPerYear);
+  const remaining = totalUnits - livedUnits;
+  const unitLabel = isWeeks ? 'weeks' : 'months';
+
+  document.getElementById('grid-lived').textContent = livedUnits.toLocaleString();
+  document.getElementById('grid-remaining').textContent = remaining.toLocaleString();
+  document.getElementById('grid-pct').textContent = Math.round(livedUnits / totalUnits * 100) + '%';
+  document.getElementById('grid-lived-lbl').textContent = unitLabel + ' lived';
+  document.getElementById('grid-remaining-lbl').textContent = unitLabel + ' remaining';
+
+  // Build weighted category pool (200 slots, proportional to hours)
+  const totalH = CATEGORIES.reduce((s, c) => s + (vals[c.id] || 0), 0);
+  const pool = [];
+  CATEGORIES.forEach(c => {
+    const h = vals[c.id] || 0;
+    if (h < 0.05) return;
+    const count = Math.max(1, Math.round((h / totalH) * 200));
+    for (let k = 0; k < count; k++) pool.push(c.id);
+  });
+
+  // Shuffle pool with seeded RNG (reproducible per age+expectancy combo)
+  const rand = seededRand(Math.round(age * 137 + expectancy * 41));
+  for (let i = pool.length - 1; i > 0; i--) {
+    const j = Math.floor(rand() * (i + 1));
+    [pool[i], pool[j]] = [pool[j], pool[i]];
+  }
+
+  const catMap = {};
+  CATEGORIES.forEach(c => catMap[c.id] = c);
+
+  // Build grid cells
+  const grid = document.getElementById('life-grid');
+  grid.innerHTML = '';
+  grid.style.gridTemplateColumns = `repeat(${cols}, ${cellPx}px)`;
+  grid.className = 'life-grid' + (isWeeks ? '' : ' months');
+  activeHighlightCat = null;
+
+  const fragment = document.createDocumentFragment();
+  let futureIdx = 0;
+
+  for (let i = 0; i < totalUnits; i++) {
+    const cell = document.createElement('div');
+    const isLived = i < livedUnits - 1;
+    const isCurrent = i === livedUnits - 1;
+
+    cell.className = 'lgc' + (isLived ? ' lived' : isCurrent ? ' current' : '');
+    cell.dataset.i = i;
+    cell.dataset.year = Math.floor(i / unitsPerYear);
+    cell.dataset.lived = isLived ? '1' : '0';
+    cell.dataset.current = isCurrent ? '1' : '0';
+
+    if (!isLived && !isCurrent && pool.length > 0) {
+      const catId = pool[futureIdx % pool.length];
+      futureIdx++;
+      const cat = catMap[catId];
+      if (cat) {
+        cell.style.cssText = `background:${cat.color};opacity:0.78;`;
+        cell.dataset.cat = catId;
+      }
+    }
+
+    fragment.appendChild(cell);
+  }
+  grid.appendChild(fragment);
+
+  // Build year labels
+  const labelsCol = document.getElementById('year-labels-col');
+  labelsCol.innerHTML = '';
+  const rowH = cellPx + gapPx;
+  const decades = [0, 10, 20, 30, 40, 50, 60, 70, 80, 90, 100];
+  decades.forEach(yr => {
+    if (yr > expectancy) return;
+    const lbl = document.createElement('div');
+    lbl.className = 'year-lbl';
+    lbl.textContent = yr;
+    lbl.style.top = (yr * rowH) + 'px';
+    labelsCol.appendChild(lbl);
+  });
+  labelsCol.style.height = (Math.ceil(totalUnits / cols) * rowH) + 'px';
+
+  // Build category legend (hoverable pills)
+  buildCatLegend(vals, catMap, remaining, unitDays, unitsPerYear, unitLabel);
+
+  // Grid hover — square inspection
+  grid.onmouseover = (e) => {
+    if (activeHighlightCat) return; // category is locked, don't override
+    const cell = e.target;
+    if (!cell.classList.contains('lgc')) return;
+    showCellInfo(cell, vals, unitsPerYear, unitName, livedUnits, unitDays);
+  };
+  grid.onmouseleave = () => {
+    if (!activeHighlightCat) resetInfoBar();
+  };
+
+  showInsight();
+}
+
+function buildCatLegend(vals, catMap, remaining, unitDays, unitsPerYear, unitLabel) {
+  const el = document.getElementById('grid-cat-legend');
+  el.innerHTML = '';
+  const totalH = CATEGORIES.reduce((s, c) => s + (vals[c.id] || 0), 0);
+
+  CATEGORIES.forEach(c => {
+    const h = vals[c.id] || 0;
+    if (h < 0.05) return;
+    const pct = Math.round(h / totalH * 100);
+    const weeksOfCat = Math.round(remaining * pct / 100);
+
+    const item = document.createElement('div');
+    item.className = 'gcat-item';
+    item.dataset.cat = c.id;
+    item.innerHTML = `<div class="gcat-swatch" style="background:${c.color}"></div><span class="gcat-name">${c.label}</span><span class="gcat-weeks">${pct}% · ${weeksOfCat.toLocaleString()} ${unitLabel}</span>`;
+
+    item.addEventListener('mouseenter', () => highlightCat(c.id, c, pct, weeksOfCat, remaining, unitLabel, vals));
+    item.addEventListener('mouseleave', () => {
+      if (activeHighlightCat === c.id) {
+        activeHighlightCat = null;
+        clearHighlight();
+      }
+    });
+
+    el.appendChild(item);
+  });
+}
+
+function highlightCat(catId, cat, pct, weeksOfCat, remaining, unitLabel, vals) {
+  activeHighlightCat = catId;
+
+  // Highlight/dim cells
+  document.querySelectorAll('#life-grid .lgc').forEach(cell => {
+    if (cell.dataset.cat === catId) {
+      cell.style.opacity = '1';
+      cell.style.transform = 'scale(1.05)';
+    } else if (cell.classList.contains('current')) {
+      cell.style.opacity = '0.4';
+    } else if (cell.classList.contains('lived')) {
+      cell.style.opacity = '0.12';
+    } else {
+      cell.style.opacity = '0.06';
+    }
+  });
+
+  // Highlight pill
+  document.querySelectorAll('.gcat-item').forEach(el => {
+    el.classList.toggle('active', el.dataset.cat === catId);
+  });
+
+  // Compute lifetime hours for context
+  const yearsOfCat = (remaining * pct / 100).toFixed(1);
+  const hPerUnit = Math.round(vals[catId] * 7);
+
+  const infoBar = document.getElementById('grid-info-bar');
+  infoBar.classList.add('highlighted');
+  infoBar.innerHTML = `<strong>${cat.icon} ${cat.label}:</strong> Every highlighted square is a week of your life going here. <em>${weeksOfCat.toLocaleString()} weeks</em> — ${yearsOfCat} years — ${pct}% of your remaining time. That's ${hPerUnit} hours of ${cat.label.toLowerCase()} per week, every week, for the rest of your life.`;
+}
+
+function clearHighlight() {
+  document.querySelectorAll('#life-grid .lgc').forEach(cell => {
+    cell.style.transform = '';
+    if (cell.classList.contains('lived')) {
+      cell.style.opacity = '1';
+    } else if (cell.classList.contains('current')) {
+      cell.style.opacity = '1';
+    } else {
+      cell.style.opacity = '0.78';
+    }
+  });
+  document.querySelectorAll('.gcat-item').forEach(el => el.classList.remove('active'));
+  const infoBar = document.getElementById('grid-info-bar');
+  infoBar.classList.remove('highlighted');
+  resetInfoBar();
+}
+
+function resetInfoBar() {
+  document.getElementById('grid-info-bar').innerHTML = 'Hover any square to inspect it. <strong>Hover a category below</strong> to see every week of that activity light up across your life.';
+}
+
+function showCellInfo(cell, vals, unitsPerYear, unitName, livedUnits, unitDays) {
+  const i = parseInt(cell.dataset.i);
+  const year = parseInt(cell.dataset.year);
+  const unitNum = i + 1;
+  const infoEl = document.getElementById('grid-info-bar');
+  const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
+
+  if (cell.dataset.current === '1') {
+    infoEl.innerHTML = `<strong>You are here.</strong> ${cap(unitName)} ${unitNum} of your life · Age ${year}. This square will never come back.`;
+  } else if (cell.dataset.lived === '1') {
+    infoEl.innerHTML = `<strong>${cap(unitName)} ${unitNum}</strong> · Age ~${year} · Lived. Gone. Yours.`;
+  } else {
+    const catId = cell.dataset.cat;
+    const cat = CATEGORIES.find(c => c.id === catId);
+    const top3 = [...CATEGORIES]
+      .map(c => ({ label: c.label, icon: c.icon, h: Math.round(vals[c.id] * unitDays) }))
+      .filter(x => x.h > 0).sort((a,b) => b.h - a.h).slice(0, 3)
+      .map(x => `${x.icon} ${x.h}h ${x.label.toLowerCase()}`).join(' · ');
+    infoEl.innerHTML = `<strong>${cap(unitName)} ${unitNum}</strong> · Age ~${year}${cat ? ` · Coloured for <em>${cat.label}</em>` : ''} · ${top3}`;
+  }
+}
+
+// ── TOAST ─────────────────────────────────────────────────────────────
+function showToast(msg, duration = 2800) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), duration);
+}
+
+// ── SHARE ─────────────────────────────────────────────────────────────
+function buildShareURL() {
+  const vals = getVals();
+  const params = CATEGORIES.map(c => `${c.id}=${vals[c.id]}`).join('&');
+  return `${location.origin}${location.pathname}?age=${vals.age}&expectancy=${vals.expectancy}&${params}`;
+}
+
+function shareTwitter() {
+  const vals = getVals();
+  const text = encodeURIComponent(socialSentence(vals) + ' 👇');
+  window.open(`https://twitter.com/intent/tweet?text=${text}&url=${encodeURIComponent('https://wherelifegoes.com')}`, '_blank');
+}
+
+function shareLinkedIn() {
+  window.open('https://www.linkedin.com/sharing/share-offsite/?url=https://wherelifegoes.com', '_blank');
+}
+
+function copyLink() {
+  const url = buildShareURL();
+  navigator.clipboard.writeText(url).then(() => showToast('✅ Link copied to clipboard!'));
+}
+
+// ── SCREENSHOT ────────────────────────────────────────────────────────
+function buildShareCard() {
+  const vals = getVals();
+  const remaining = Math.max(vals.expectancy - vals.age, 0);
+
+  // Headline — pick the biggest lifetime category
+  let bigCat = CATEGORIES[0], bigH = 0;
+  CATEGORIES.forEach(c => {
+    const h = vals[c.id] * 365.25 * remaining;
+    if (h > bigH) { bigH = h; bigCat = c; }
+  });
+  const bigYrs = fmtYears(bigH);
+  const cardSubj = (function(){ const n = getName(); return n ? `${n} will` : `I'll`; })();
+  document.getElementById('sc-headline').textContent =
+    `${cardSubj} spend ${bigYrs} years on ${bigCat.label.toLowerCase()}.`;
+  document.getElementById('sc-sub').textContent =
+    `Out of ${remaining.toFixed(1)} years left · wherelifegoes.com`;
+
+  // Top 3 stats (excluding the biggest)
+  const sorted = [...CATEGORIES]
+    .map(c => ({ c, h: vals[c.id] * 365.25 * remaining }))
+    .filter(x => x.c.id !== bigCat.id && x.h > 0)
+    .sort((a,b) => b.h - a.h)
+    .slice(0, 3);
+
+  const statsEl = document.getElementById('sc-stats');
+  const allTop = [{ c: bigCat, h: bigH }, ...sorted];
+  statsEl.innerHTML = allTop.map(({ c, h }) => `
+    <div class="sc-stat">
+      <div class="sc-stat-val">${fmtYears(h)}</div>
+      <div class="sc-stat-unit">years</div>
+      <div class="sc-stat-name">${c.icon || ''} ${c.label}</div>
+    </div>`).join('');
+
+  // Stacked bar
+  const totalH = CATEGORIES.reduce((s,c) => s + (vals[c.id]||0), 0);
+  const barEl = document.getElementById('sc-bar');
+  barEl.innerHTML = CATEGORIES.map(c => {
+    const w = ((vals[c.id]||0) / totalH * 100).toFixed(2);
+    return `<div class="sc-bar-seg" style="width:${w}%;background:${c.color}"></div>`;
+  }).join('');
+}
+
+function captureScreenshot() {
+  buildShareCard();
+  const card = document.getElementById('share-card');
+  showToast('📸 Generating your image…', 4000);
+
+  html2canvas(card, {
+    scale: 2,
+    useCORS: true,
+    backgroundColor: null,
+    logging: false
+  }).then(canvas => {
+    const link = document.createElement('a');
+    link.download = 'my-wherelifegoes.png';
+    link.href = canvas.toDataURL('image/png');
+    link.click();
+    showToast('✅ Image saved! Share it anywhere.');
+  }).catch(() => {
+    showToast('❌ Screenshot failed — try copying the link instead.');
+  });
+}
+
+// ── LOCAL STORAGE ────────────────────────────────────────────────────
+const LS_KEY = 'wherelifegoes_v1';
+
+function saveToStorage() {
+  const vals = getVals();
+  try { localStorage.setItem(LS_KEY, JSON.stringify(vals)); } catch(e) {}
+}
+
+function loadFromStorage() {
+  try {
+    const raw = localStorage.getItem(LS_KEY);
+    return raw ? JSON.parse(raw) : null;
+  } catch(e) { return null; }
+}
+
+function applyVals(vals) {
+  CATEGORIES.forEach(c => {
+    const el = document.getElementById(c.id);
+    if (el && vals[c.id] !== undefined) el.value = vals[c.id];
+  });
+  if (vals.age) document.getElementById('age').value = vals.age;
+  if (vals.expectancy) {
+    const sel = document.getElementById('country');
+    let best = null, bestDiff = Infinity;
+    Array.from(sel.options).forEach(opt => {
+      const diff = Math.abs(parseFloat(opt.value) - vals.expectancy);
+      if (diff < bestDiff) { bestDiff = diff; best = opt; }
+    });
+    if (best) best.selected = true;
+  }
+  update();
+}
+
+function showWelcomeBanner(saved) {
+  const banner = document.getElementById('welcome-banner');
+  banner.style.display = 'block';
+  banner.innerHTML = `<div class="welcome-banner">
+    <span>👋 Welcome back! You have a <strong>saved audit</strong> from a previous visit.</span>
+    <div class="welcome-banner-btns">
+      <button class="wb-btn wb-btn-primary" onclick="resumeAudit()">Resume my audit</button>
+      <button class="wb-btn wb-btn-ghost" onclick="dismissBanner()">Start fresh</button>
+    </div>
+  </div>`;
+}
+
+function resumeAudit() {
+  const saved = loadFromStorage();
+  if (saved) {
+    applyVals(saved);
+    dismissBanner();
+    showResults();
+  }
+}
+
+function dismissBanner() {
+  const b = document.getElementById('welcome-banner');
+  b.style.opacity = '0';
+  b.style.transition = 'opacity 0.3s';
+  setTimeout(() => b.style.display = 'none', 300);
+}
+
+// ── URL STATE READING ─────────────────────────────────────────────────
+function readURLParams() {
+  const params = new URLSearchParams(location.search);
+  if (!params.has('age') && !params.has('sleep')) return false;
+
+  const vals = {};
+  vals.age = parseFloat(params.get('age')) || null;
+  vals.expectancy = parseFloat(params.get('expectancy')) || null;
+  CATEGORIES.forEach(c => {
+    const v = parseFloat(params.get(c.id));
+    if (!isNaN(v)) vals[c.id] = v;
+  });
+  return vals;
+}
+
+function applyURLParams(vals) {
+  const banner = document.getElementById('welcome-banner');
+  banner.style.display = 'block';
+  banner.innerHTML = `<div class="welcome-banner">
+    <span>🔗 You're viewing a <strong>shared Where Life Goes audit</strong>. Results loaded from the shared link.</span>
+    <div class="welcome-banner-btns">
+      <button class="wb-btn wb-btn-primary" onclick="dismissBanner();document.getElementById('audit-form').scrollIntoView({behavior:'smooth'})">Edit my numbers</button>
+      <button class="wb-btn wb-btn-ghost" onclick="dismissBanner()">Dismiss</button>
+    </div>
+  </div>`;
+}
+
+// ── COMPARISON DATA (BLS 2024 + OECD) ────────────────────────────────
+const BENCHMARKS = {
+  us: {
+    label: 'US average (BLS 2024)',
+    sleep: 9.04, eating: 1.24, hygiene: 0.58, work: 3.43, commute: 0.37,
+    cooking: 0.67, chores: 0.62, childcare: 0.51, social: 0.45, tv: 2.60,
+    exercise: 0.31, reading: 0.15, hobbies: 0.60
+  },
+  uk: {
+    label: 'UK average (OECD)',
+    sleep: 8.50, eating: 1.20, hygiene: 0.55, work: 3.70, commute: 0.40,
+    cooking: 0.60, chores: 0.70, childcare: 0.45, social: 0.50, tv: 2.40,
+    exercise: 0.25, reading: 0.18, hobbies: 0.55
+  },
+  au: {
+    label: 'Australia average (OECD)',
+    sleep: 8.70, eating: 1.20, hygiene: 0.58, work: 3.50, commute: 0.38,
+    cooking: 0.65, chores: 0.75, childcare: 0.50, social: 0.55, tv: 2.50,
+    exercise: 0.35, reading: 0.18, hobbies: 0.58
+  },
+  de: {
+    label: 'Germany average (OECD)',
+    sleep: 8.30, eating: 1.35, hygiene: 0.55, work: 3.20, commute: 0.35,
+    cooking: 0.72, chores: 0.85, childcare: 0.40, social: 0.48, tv: 2.20,
+    exercise: 0.28, reading: 0.22, hobbies: 0.65
+  },
+  fr: {
+    label: 'France average (OECD)',
+    sleep: 8.70, eating: 2.00, hygiene: 0.60, work: 2.90, commute: 0.38,
+    cooking: 0.80, chores: 0.75, childcare: 0.42, social: 0.55, tv: 2.10,
+    exercise: 0.25, reading: 0.20, hobbies: 0.60
+  },
+  jp: {
+    label: 'Japan average (OECD)',
+    sleep: 7.83, eating: 1.20, hygiene: 0.55, work: 5.50, commute: 0.55,
+    cooking: 0.55, chores: 0.45, childcare: 0.35, social: 0.30, tv: 1.90,
+    exercise: 0.20, reading: 0.18, hobbies: 0.50
+  },
+  ca: {
+    label: 'Canada average (OECD)',
+    sleep: 8.65, eating: 1.22, hygiene: 0.57, work: 3.40, commute: 0.38,
+    cooking: 0.65, chores: 0.68, childcare: 0.48, social: 0.52, tv: 2.45,
+    exercise: 0.32, reading: 0.18, hobbies: 0.58
+  },
+  global: {
+    label: 'Global average (OECD)',
+    sleep: 8.55, eating: 1.25, hygiene: 0.57, work: 3.80, commute: 0.42,
+    cooking: 0.68, chores: 0.70, childcare: 0.44, social: 0.48, tv: 2.30,
+    exercise: 0.28, reading: 0.18, hobbies: 0.58
+  }
+};
+
+const COMPARE_LABELS = {
+  sleep: { label: 'Sleep', icon: '😴' },
+  eating: { label: 'Eating', icon: '🍽️' },
+  hygiene: { label: 'Hygiene', icon: '🚿' },
+  work: { label: 'Work / Study', icon: '💼' },
+  commute: { label: 'Commuting', icon: '🚗' },
+  cooking: { label: 'Cooking', icon: '👨‍🍳' },
+  chores: { label: 'Chores', icon: '🧹' },
+  childcare: { label: 'Childcare', icon: '👶' },
+  social: { label: 'Social Media', icon: '📱' },
+  tv: { label: 'TV / Streaming', icon: '📺' },
+  exercise: { label: 'Exercise', icon: '🏃' },
+  reading: { label: 'Reading', icon: '📚' },
+  hobbies: { label: 'Hobbies', icon: '🎨' },
+};
+
+function buildCompare() {
+  const vals = getVals();
+  const countryKey = document.getElementById('compare-country').value;
+  const bench = BENCHMARKS[countryKey];
+  const el = document.getElementById('compare-rows');
+  el.innerHTML = buildCompareSting(vals, bench);
+
+  const maxH = 12;
+
+  Object.keys(COMPARE_LABELS).forEach(id => {
+    const meta = COMPARE_LABELS[id];
+    const you = vals[id] || 0;
+    const avg = bench[id] || 0;
+    if (you === 0 && avg === 0) return;
+
+    const diff = you - avg;
+    const pctDiff = avg > 0 ? Math.round((diff / avg) * 100) : 0;
+    const absPct = Math.abs(pctDiff);
+
+    let verdictClass = 'same', verdictText = 'About average';
+    if (pctDiff > 5) { verdictClass = 'higher'; verdictText = `${absPct}% more`; }
+    else if (pctDiff < -5) { verdictClass = 'lower'; verdictText = `${absPct}% less`; }
+
+    const youWidth = Math.min(you / maxH * 100, 100).toFixed(1);
+    const avgWidth = Math.min(avg / maxH * 100, 100).toFixed(1);
+
+    el.innerHTML += `<div class="compare-row">
+      <div class="compare-label">${meta.icon} ${meta.label}</div>
+      <div class="compare-bars">
+        <div class="compare-bar-wrap">
+          <span class="compare-bar-lbl" style="font-size:0.68rem;color:var(--teal);font-weight:700;">You</span>
+          <div class="compare-bar-track"><div class="compare-bar-fill compare-bar-you" style="width:${youWidth}%"></div></div>
+          <span class="compare-bar-val">${fmtHM(you)}</span>
+        </div>
+        <div class="compare-bar-wrap">
+          <span class="compare-bar-lbl" style="font-size:0.68rem;color:var(--slate);">Avg</span>
+          <div class="compare-bar-track"><div class="compare-bar-fill compare-bar-avg" style="width:${avgWidth}%"></div></div>
+          <span class="compare-bar-val" style="color:var(--slate);">${fmtHM(avg)}</span>
+        </div>
+      </div>
+      <div class="compare-verdict">
+        <div class="compare-pct ${verdictClass}">${verdictText}</div>
+        <div class="compare-verdict-lbl">${bench.label.split('(')[0].trim()}</div>
+      </div>
+    </div>`;
+  });
+}
+
+// ── VIRAL: name, social sentence, hook, live clock, copy-image, email ──
+const BUTTONDOWN_USER = ''; // ← set your Buttondown username (e.g. 'wherelifegoes') to switch on "Send me my results"
+
+function sanitizeName(raw) {
+  return (raw || '').replace(/[<>&"'`]/g, '').replace(/\s+/g, ' ').trim().slice(0, 24);
+}
+function getName() {
+  const el = document.getElementById('share-name');
+  return el ? sanitizeName(el.value) : '';
+}
+
+// Find the most dramatic, shareable contrast in the user's numbers
+function strikingPair(vals, remaining) {
+  const yrs = id => (vals[id] || 0) * 365.25 * remaining / 8766;
+  const pairs = [
+    { a:'social',  b:'exercise', tmpl:(x,y)=>`${x} years scrolling social media — and just ${y} exercising` },
+    { a:'tv',      b:'reading',  tmpl:(x,y)=>`${x} years in front of the TV — and just ${y} reading` },
+    { a:'commute', b:'hobbies',  tmpl:(x,y)=>`${x} years commuting — and just ${y} on the things they love` },
+    { a:'work',    b:'hobbies',  tmpl:(x,y)=>`${x} years working — and just ${y} on hobbies` },
+    { a:'social',  b:'exercise', tmpl:(x,y)=>`${x} years on social media — and just ${y} moving their body` },
+  ];
+  let best = null, bestGap = 0;
+  pairs.forEach(p => {
+    const x = yrs(p.a), y = yrs(p.b), gap = x - y;
+    if (x > 0.3 && gap > bestGap) { bestGap = gap; best = { p, x, y }; }
+  });
+  return best;
+}
+
+function r1(n) { return Math.round(n * 10) / 10; }
+
+function socialSentence(vals) {
+  const remaining = Math.max(vals.expectancy - vals.age, 0);
+  const best = strikingPair(vals, remaining);
+  if (best) {
+    return `I just found out I'll spend ${best.p.tmpl(r1(best.x), r1(best.y))}. Where does your life actually go?`;
+  }
+  const sleep = r1((vals.sleep || 0) * 365.25 * remaining / 8766);
+  return `I'll spend ${sleep} years of my remaining life asleep. Where does your life actually go?`;
+}
+
+function buildHook(vals) {
+  const remaining = Math.max(vals.expectancy - vals.age, 0);
+  const best = strikingPair(vals, remaining);
+  const name = getName();
+  const subj = name ? `${name}'ll` : `You'll`;
+  let text;
+  if (best) {
+    const tail = best.p.tmpl(r1(best.x), r1(best.y)).replace(/^[\d.]+ years /, '');
+    text = `${subj} spend <em>${r1(best.x)} years</em> ${tail}.`;
+  } else {
+    const sleep = r1((vals.sleep || 0) * 365.25 * remaining / 8766);
+    text = `${subj} spend <em>${sleep} years</em> of life asleep.`;
+  }
+  const el = document.getElementById('result-hook');
+  if (el) el.innerHTML = `<span class="hook-text">${text}</span><button class="hook-tweet" onclick="shareTwitter()">Post this on X →</button>`;
+}
+
+function onNameInput() { try { buildHook(getVals()); } catch (e) {} }
+
+// ── LIVE MORTALITY CLOCK ──────────────────────────────────────────────
+let _liveTimer = null, _liveEnd = 0;
+function toggleLiveMode() {
+  const cb = document.getElementById('live-mode');
+  const out = document.getElementById('live-readout');
+  if (_liveTimer) { clearInterval(_liveTimer); _liveTimer = null; }
+  if (!cb || !cb.checked) { if (out) out.innerHTML = ''; return; }
+  const vals = getVals();
+  const remaining = Math.max(vals.expectancy - vals.age, 0);
+  if (remaining <= 0) { out.innerHTML = '<span class="lr-faint">Every week from here is borrowed. Spend it well.</span>'; return; }
+  _liveEnd = Date.now() + remaining * 365.25 * 24 * 3600 * 1000;
+  const tick = () => {
+    const msLeft = Math.max(_liveEnd - Date.now(), 0);
+    const weeks = msLeft / (7 * 24 * 3600 * 1000);
+    out.innerHTML = `<span class="lr-num">${weeks.toLocaleString('en-US', { minimumFractionDigits: 6, maximumFractionDigits: 6 })}</span> <span class="lr-faint">weeks left — ticking down in real time</span>`;
+  };
+  tick();
+  _liveTimer = setInterval(tick, 100);
+}
+
+// ── COPY CARD IMAGE TO CLIPBOARD ──────────────────────────────────────
+function copyImage() {
+  if (!navigator.clipboard || !window.ClipboardItem) {
+    showToast('Copy-image isn’t supported here — use Save image instead.');
+    return;
+  }
+  buildShareCard();
+  showToast('📋 Copying your card…', 3000);
+  html2canvas(document.getElementById('share-card'), { scale: 2, useCORS: true, backgroundColor: null, logging: false })
+    .then(canvas => canvas.toBlob(blob => {
+      navigator.clipboard.write([new ClipboardItem({ 'image/png': blob })])
+        .then(() => showToast('✅ Card copied — paste it straight into a post.'))
+        .catch(() => showToast('❌ Copy failed — try Save image instead.'));
+    }, 'image/png'))
+    .catch(() => showToast('❌ Copy failed — try Save image instead.'));
+}
+
+// ── EMAIL CAPTURE (Buttondown, only if configured) ────────────────────
+function maybeShowEmailCapture() {
+  const box = document.getElementById('email-capture');
+  if (!box) return;
+  if (!BUTTONDOWN_USER) { box.style.display = 'none'; return; }
+  const u = encodeURIComponent(BUTTONDOWN_USER);
+  box.innerHTML = `<span class="ec-label">Want this card emailed to you? No spam — just your result and the occasional new feature.</span>
+    <form action="https://buttondown.email/api/emails/embed-subscribe/${u}" method="post" target="popupwindow" onsubmit="window.open('https://buttondown.email/${u}','popupwindow')">
+      <input type="email" name="email" placeholder="you@email.com" required>
+      <input type="submit" value="Send me my results">
+    </form>`;
+  box.style.display = 'flex';
+}
+
+// ── PWA: register service worker for installability + offline ──────────
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => navigator.serviceWorker.register('/sw.js').catch(() => {}));
+}
+
+// ── COMPARISON STING ──────────────────────────────────────────────────
+function buildCompareSting(vals, bench) {
+  const remaining = Math.max(vals.expectancy - vals.age, 0);
+  let most = null, least = null;
+  Object.keys(COMPARE_LABELS).forEach(id => {
+    const you = vals[id] || 0, avg = bench[id] || 0;
+    const diffYrs = (you - avg) * 365.25 * remaining / 8766;
+    if (most === null || diffYrs > most.d) most = { id, d: diffYrs };
+    if (least === null || diffYrs < least.d) least = { id, d: diffYrs };
+  });
+  const country = bench.label.split('(')[0].trim();
+  const lbl = id => COMPARE_LABELS[id].label.toLowerCase();
+  const parts = [];
+  if (most && most.d > 0.05) parts.push(`<strong>${most.d.toFixed(1)} more years ${lbl(most.id)}</strong>`);
+  if (least && least.d < -0.05) parts.push(`<strong>${Math.abs(least.d).toFixed(1)} fewer years ${lbl(least.id)}</strong>`);
+  if (!parts.length) return '';
+  return `<div class="compare-sting">Compared to the ${country}, across your remaining ${remaining.toFixed(0)} years you'll spend ${parts.join(' and ')}.</div>`;
+}
+
+// ── INSIGHT TRIGGERS — one quiet line of truth beneath the grid ───────
+function computeInsight(vals) {
+  const remaining = Math.max(vals.expectancy - vals.age, 0);
+  if (remaining <= 0) return '';
+  const y = id => (vals[id] || 0) * 365.25 * remaining / 8766; // lifetime years
+  const totalDaily = CATEGORIES.reduce((s, c) => s + (vals[c.id] || 0), 0);
+  const sleep = y('sleep'), work = y('work'), social = y('social'), tv = y('tv'),
+        exercise = y('exercise'), reading = y('reading'), hobbies = y('hobbies'),
+        commute = y('commute'), eating = y('eating'), cooking = y('cooking'),
+        hygiene = y('hygiene'), childcare = y('childcare');
+  const screens = social + tv;
+  const food = eating + cooking;
+  const free = Math.max((24 - totalDaily), 0) * 365.25 * remaining / 8766;
+  const conscious = ['work','social','tv','exercise','reading','hobbies','commute','eating','cooking','hygiene','childcare','chores'].map(y);
+  const biggestConscious = Math.max.apply(null, conscious);
+  const f1 = n => n.toFixed(1);
+  const ratio = (a, b) => Math.round(a / b);
+
+  const triggers = [
+    [childcare > 0 && work > childcare, `You'll spend ${f1(work)} years working and ${f1(childcare)} with the people you're raising.`],
+    [screens > work && work > 0.5, `You'll spend more of your life looking at screens than working.`],
+    [exercise > 0 && social > 5 * exercise, `For every year you'll spend exercising, you'll spend ${ratio(social, exercise)} on social media.`],
+    [hobbies > 0 && screens > 3 * hobbies, `You'll spend ${ratio(screens, hobbies)} times longer on screens than on the things you actually enjoy.`],
+    [reading > 0 && tv > 10 * reading, `Television will take ${ratio(tv, reading)} times the years you'll give to books.`],
+    [sleep > 2 * biggestConscious && biggestConscious > 0, `Sleep is the single largest investment you'll make with your life.`],
+    [free >= 0 && free < 5, `Less than five years of the life ahead of you is genuinely unscheduled.`],
+    [childcare > 0 && childcare > work, `You'll give more of your life to the people you love than to your job. Most people can't say that.`],
+    [reading > 0 && hygiene > reading, `You'll spend more of your remaining life grooming than reading.`],
+    [commute > 0 && exercise > 0 && commute > exercise, `You'll spend more of your life commuting than moving your body.`],
+    [food > social && social > 0.5, `You'll spend more of your life around food than on social media.`],
+    [social > 5, `More than five years of your remaining life will pass on social media.`],
+    [sleep > 20, `More than twenty years of the life you have left will be spent asleep.`],
+    [tv > 5, `Over five years of your remaining life will be spent watching things other people made.`],
+    [commute > 1.5, `You'll spend ${f1(commute)} years of your life simply getting to and from places.`],
+    [exercise > 0 && exercise < 0.5, `Under six months of your entire remaining life will be spent exercising.`],
+    [work > 10 && hobbies < 1, `You'll spend ${f1(work)} years working and under a year on the things you do for their own sake.`],
+    [screens > 10, `Across the years you have left, screens will quietly take ${f1(screens)} of them.`],
+    [free > 15, `You have more unscheduled time ahead than most people assume — around ${f1(free)} years of it.`],
+    [sleep > 0 && work > 0, `In the time you have left, you'll sleep for ${f1(sleep)} years and work for ${f1(work)}.`]
+  ];
+  for (const [cond, line] of triggers) { if (cond) return line; }
+  return '';
+}
+
+function showInsight() {
+  const el = document.getElementById('insight-line');
+  if (!el) return;
+  const line = computeInsight(getVals());
+  if (line) { el.textContent = line; el.style.display = 'block'; }
+  else { el.style.display = 'none'; }
+}
+
+// ── "WHAT DID I TRADE?" MODE ──────────────────────────────────────────
+function setGridMode(mode) {
+  const std = document.getElementById('standard-view');
+  const trade = document.getElementById('trade-view');
+  const bStd = document.getElementById('mode-standard');
+  const bTrade = document.getElementById('mode-trade');
+  if (mode === 'trade') {
+    std.style.display = 'none'; trade.style.display = 'block';
+    bStd.classList.remove('active'); bTrade.classList.add('active');
+    buildAnchorOptions();
+    buildTradeoff();
+  } else {
+    trade.style.display = 'none'; std.style.display = 'block';
+    bTrade.classList.remove('active'); bStd.classList.add('active');
+  }
+}
+
+function buildAnchorOptions() {
+  const sel = document.getElementById('trade-anchor');
+  if (sel.options.length) return;
+  CATEGORIES.forEach(c => {
+    const o = document.createElement('option');
+    o.value = c.id; o.textContent = c.label;
+    sel.appendChild(o);
+  });
+  sel.value = 'childcare'; // "time with family" as the default thing-to-protect
+}
+
+function buildTradeoff() {
+  const vals = getVals();
+  const remaining = Math.max(vals.expectancy - vals.age, 0);
+  const sel = document.getElementById('trade-anchor');
+  const anchorId = sel.value;
+  const anchor = CATEGORIES.find(c => c.id === anchorId) || CATEGORIES[0];
+  const anchorLbl = anchor.label.toLowerCase();
+  const yrs = id => (vals[id] || 0) * 365.25 * remaining / 8766;
+  const perHourYears = 365.25 * remaining / 8766; // 1h/day across remaining life, in years
+
+  // Headline: reclaim potential from the biggest discretionary category
+  const disc = ['social', 'tv', 'commute'].map(id => ({ id, v: yrs(id) }))
+    .filter(x => x.v > 0.1).sort((a, b) => b.v - a.v)[0];
+  let headline;
+  if (disc) {
+    const lbl = (CATEGORIES.find(c => c.id === disc.id).label).toLowerCase();
+    headline = `Cutting one hour a day of ${lbl} would return <strong>${perHourYears.toFixed(1)} years</strong> of ${anchorLbl} over the rest of your life.`;
+  } else {
+    headline = `Every hour a day you free up returns about <strong>${perHourYears.toFixed(1)} years</strong> of ${anchorLbl} across your remaining life.`;
+  }
+  document.getElementById('trade-headline').innerHTML = headline;
+
+  const rows = CATEGORIES.filter(c => c.id !== anchorId)
+    .map(c => ({ c, cost: yrs(c.id) }))
+    .filter(x => x.cost > 0.05)
+    .sort((a, b) => b.cost - a.cost);
+
+  const el = document.getElementById('trade-rows');
+  el.innerHTML = rows.map(({ c, cost }) => `
+    <div class="trade-row">
+      <div class="trade-cat"><span class="trade-dot" style="background:${c.color}"></span>${c.label}</div>
+      <div class="trade-cost">${cost.toFixed(1)}<span>years of ${anchorLbl}</span></div>
+    </div>`).join('') || `<p style="color:var(--slate);font-size:0.9rem;">Set some hours on the sliders to see what they cost.</p>`;
+}
+
+// ── LIFE-IN-WEEKS POSTER (raw canvas — phone-wallpaper / print quality) ──
+function _rr(ctx, x, y, w, h, r) {
+  if (r <= 0) { ctx.fillRect(x, y, w, h); return; }
+  ctx.beginPath();
+  ctx.moveTo(x + r, y);
+  ctx.arcTo(x + w, y, x + w, y + h, r);
+  ctx.arcTo(x + w, y + h, x, y + h, r);
+  ctx.arcTo(x, y + h, x, y, r);
+  ctx.arcTo(x, y, x + w, y, r);
+  ctx.closePath();
+  ctx.fill();
+}
+function _spaced(ctx, text, x, y, sp) {
+  let cx = x;
+  for (const ch of text) { ctx.fillText(ch, cx, y); cx += ctx.measureText(ch).width + sp; }
+}
+
+function downloadPoster() {
+  const vals = getVals();
+  const expectancy = vals.expectancy, age = vals.age;
+  const remaining = Math.max(expectancy - age, 0);
+  const cols = 52;
+  const totalUnits = Math.round(expectancy * 52);
+  const livedUnits = Math.round(age * 52);
+  const rows = Math.max(1, Math.ceil(totalUnits / cols));
+
+  // Weighted category pool — identical seeding to the on-screen grid
+  const totalH = CATEGORIES.reduce((s, c) => s + (vals[c.id] || 0), 0) || 1;
+  const pool = [];
+  CATEGORIES.forEach(c => {
+    const h = vals[c.id] || 0; if (h < 0.05) return;
+    const n = Math.max(1, Math.round((h / totalH) * 200));
+    for (let k = 0; k < n; k++) pool.push(c.id);
+  });
+  const rnd = seededRand(Math.round(age * 137 + expectancy * 41));
+  for (let i = pool.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); const t = pool[i]; pool[i] = pool[j]; pool[j] = t; }
+  const colorOf = {}; CATEGORIES.forEach(c => colorOf[c.id] = c.color);
+
+  showToast('🎨 Painting your life…', 4000);
+
+  const draw = () => {
+    const W = 1080, H = 1920, s = 2;
+    const cv = document.createElement('canvas');
+    cv.width = W * s; cv.height = H * s;
+    const ctx = cv.getContext('2d');
+    ctx.scale(s, s);
+
+    // Background + brand glows
+    ctx.fillStyle = '#0f1f3d'; ctx.fillRect(0, 0, W, H);
+    let g = ctx.createRadialGradient(W * 0.82, 150, 0, W * 0.82, 150, 760);
+    g.addColorStop(0, 'rgba(31,168,160,0.20)'); g.addColorStop(1, 'rgba(31,168,160,0)');
+    ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+    g = ctx.createRadialGradient(W * 0.12, H - 220, 0, W * 0.12, H - 220, 660);
+    g.addColorStop(0, 'rgba(232,164,74,0.08)'); g.addColorStop(1, 'rgba(232,164,74,0)');
+    ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+
+    const M = 70;
+    ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
+
+    // Eyebrow
+    ctx.fillStyle = '#2ec4ba'; ctx.font = '600 22px "DM Sans", sans-serif';
+    _spaced(ctx, 'WHERE LIFE GOES', M, 110, 6);
+
+    // Title
+    const name = getName();
+    ctx.fillStyle = '#ffffff'; ctx.font = '64px "DM Serif Display", serif';
+    ctx.fillText(name ? `${name}'s life,` : 'My life,', M, 184);
+    ctx.fillStyle = '#2ec4ba'; ctx.font = 'italic 64px "DM Serif Display", serif';
+    ctx.fillText('in weeks', M, 252);
+
+    // Subtitle
+    ctx.fillStyle = 'rgba(255,255,255,0.62)'; ctx.font = '300 25px "DM Sans", sans-serif';
+    ctx.fillText(`${Math.round(age)} years lived  ·  ${remaining.toFixed(0)} years left  ·  each square is one week`, M, 300);
+
+    // Grid — fit within both width and a bounded height
+    const gap = 3;
+    const gyTop = 360, gridBottomMax = 1788;
+    const innerW = W - M * 2;
+    const cellW = Math.floor((innerW - (cols - 1) * gap) / cols);
+    const cellH = Math.floor(((gridBottomMax - gyTop) - (rows - 1) * gap) / rows);
+    const cell = Math.max(6, Math.min(cellW, cellH));
+    const gridW = cols * cell + (cols - 1) * gap;
+    const gx = (W - gridW) / 2;
+    const gy = gyTop;
+
+    for (let i = 0; i < totalUnits; i++) {
+      const r = Math.floor(i / cols), c = i % cols;
+      const x = gx + c * (cell + gap), y = gy + r * (cell + gap);
+      const lived = i < livedUnits - 1, current = i === livedUnits - 1;
+      let col;
+      if (lived) col = '#26406b';
+      else if (current) col = '#2ec4ba';
+      else { const id = pool.length ? pool[(i - livedUnits) % pool.length] : null; col = id ? colorOf[id] : '#1a3260'; }
+      ctx.globalAlpha = current ? 1 : (lived ? 1 : 0.82);
+      ctx.fillStyle = col;
+      _rr(ctx, x, y, cell, cell, Math.max(1, cell * 0.18));
+      if (current) {
+        ctx.globalAlpha = 1; ctx.strokeStyle = 'rgba(46,196,186,0.7)'; ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.arc(x + cell / 2, y + cell / 2, cell * 1.25, 0, Math.PI * 2); ctx.stroke();
+      }
+    }
+    ctx.globalAlpha = 1;
+
+    // Footer — legend + URL
+    const legY = 1806;
+    const leg = [['#26406b', 'Lived'], ['#2ec4ba', 'This week'], ['#8b7fc4', 'Still ahead']];
+    let lx = M;
+    ctx.font = '400 22px "DM Sans", sans-serif'; ctx.textBaseline = 'middle';
+    leg.forEach(([cc, lab]) => {
+      ctx.fillStyle = cc; _rr(ctx, lx, legY - 9, 18, 18, 4);
+      ctx.fillStyle = 'rgba(255,255,255,0.7)'; ctx.fillText(lab, lx + 26, legY);
+      lx += 26 + ctx.measureText(lab).width + 38;
+    });
+    ctx.textBaseline = 'alphabetic';
+    ctx.fillStyle = '#ffffff'; ctx.font = '700 30px "DM Sans", sans-serif';
+    ctx.fillText('wherelifegoes', M, H - 52);
+    const ww = ctx.measureText('wherelifegoes').width;
+    ctx.fillStyle = '#2ec4ba'; ctx.fillText('.com', M + ww, H - 52);
+    ctx.textAlign = 'right'; ctx.fillStyle = 'rgba(255,255,255,0.4)'; ctx.font = '400 22px "DM Sans", sans-serif';
+    ctx.fillText('See yours — free', W - M, H - 52);
+
+    cv.toBlob(b => {
+      const a = document.createElement('a');
+      a.download = 'my-life-in-weeks.png';
+      a.href = URL.createObjectURL(b);
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(a.href), 1500);
+      showToast('✅ Your poster is saved. Set it as your wallpaper.');
+    }, 'image/png');
+  };
+
+  if (document.fonts && document.fonts.ready) { document.fonts.ready.then(draw).catch(draw); }
+  else { draw(); }
+}
+
+// ── ENGAGEMENT EVENT — fire once when the visitor first adjusts anything ──
+(function () {
+  const form = document.getElementById('audit-form');
+  if (!form) return;
+  let fired = false;
+  form.addEventListener('input', function () {
+    if (fired) return;
+    fired = true;
+    try { gtag('event', 'calculator_engaged', { 'event_category': 'engagement', 'event_label': 'slider_adjusted' }); } catch (e) {}
+  });
+})();
+
+// ── INIT ──────────────────────────────────────────────────────────────
+(function init() {
+  update(); // set slider labels + total bar immediately (no Chart needed)
+
+  const urlVals = readURLParams();
+  const shared = urlVals && Object.keys(urlVals).length > 1;
+  if (shared) {
+    applyVals(urlVals);
+    applyURLParams(urlVals);
+  } else {
+    const saved = loadFromStorage();
+    if (saved) applyVals(saved); // returning visitor lands straight on their last audit
+  }
+
+  // Reveal a live result as soon as the deferred Chart.js library is ready.
+  // No "Show results" gate, and auto-loads are NOT counted as completions.
+  const reveal = function () {
+    if (typeof Chart === 'undefined') { setTimeout(reveal, 50); return; }
+    renderResults({ scroll: shared, track: false });
+  };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', reveal);
+  else reveal();
+})();
+</script>
+</body>
+</html>
