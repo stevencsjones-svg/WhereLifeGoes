@@ -1325,8 +1325,6 @@
   .keepsake-btn.light { background:#f7f4ec; color:#0f1f3d; }
   .keepsake-btn.dark { background:#0f1f3d; color:#fff; }
   .keepsake-btn:hover { transform:translateY(-1px); box-shadow:0 6px 18px rgba(15,31,61,0.15); }
-  .keepsake-physical { margin-top:1rem; display:flex; align-items:center; justify-content:space-between; gap:0.75rem; flex-wrap:wrap; font-size:0.85rem; color:#4a5e78; }
-  .keepsake-link { background:none; border:none; color:#1fa8a0; font-weight:600; font-size:0.85rem; cursor:pointer; padding:0; }
 </style>
 </head>
 <body>
@@ -1638,10 +1636,6 @@
         <div class="keepsake-actions">
           <button class="keepsake-btn light" onclick="downloadKeepsake('light')">⬇ Print-ready — Light</button>
           <button class="keepsake-btn dark" onclick="downloadKeepsake('dark')">⬇ Print-ready — Dark</button>
-        </div>
-        <div class="keepsake-physical">
-          <span>Rather have it printed, framed and posted to you?</span>
-          <button class="keepsake-link" onclick="keepsakeInterest()">See printed &amp; framed options →</button>
         </div>
       </div>
       </div>
@@ -2974,12 +2968,6 @@ function downloadPoster() {
 }
 
 // ── LIFE-IN-WEEKS KEEPSAKE (print-ready, ad-free, light or dark) ──────────
-function keepsakeInterest() {
-  // No data collected, nothing charged — an honest placeholder until a print
-  // partner is approved and live.
-  showToast('🖼️ Printed & framed copies are coming soon — the print-ready download above is yours free in the meantime.', 6000);
-}
-
 function downloadKeepsake(theme) {
   theme = (theme === 'light') ? 'light' : 'dark';
   const vals = getVals();
