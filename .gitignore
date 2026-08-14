@@ -7,3 +7,6 @@
 
 # Local Claude Code tooling (do not deploy)
 .claude/
+
+# Local backups — never deploy or commit
+backups/
