@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>How Many More Times Will You See Your Parents? | Where Life Goes</title>
+<meta name="description" content="Enter their ages and how often you visit. One number, worked out from real life-expectancy data. Nothing you type leaves your phone.">
+<link rel="canonical" href="https://wherelifegoes.com/see-your-parents">
+<link rel="alternate" hreflang="en" href="https://wherelifegoes.com/see-your-parents">
+<link rel="alternate" hreflang="zh-CN" href="https://wherelifegoes.com/zh/see-your-parents">
+<meta name="robots" content="index, follow">
+<meta property="og:title" content="How Many More Times Will You See Your Parents?">
+<meta property="og:description" content="Enter their ages and how often you visit. One number, worked out from real life-expectancy data. Nothing you type leaves your phone.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://wherelifegoes.com/see-your-parents">
+<meta property="og:image" content="https://wherelifegoes.com/og-see-your-parents.png">
+<meta property="og:site_name" content="Where Life Goes">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="How Many More Times Will You See Your Parents?">
+<meta name="twitter:description" content="Enter their ages and how often you visit. One number, worked out from real life-expectancy data. Nothing you type leaves your phone.">
+<meta name="twitter:image" content="https://wherelifegoes.com/og-see-your-parents.png">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "How Many More Times Will You See Your Parents?", "url": "https://wherelifegoes.com/see-your-parents", "applicationCategory": "LifestyleApplication", "operatingSystem": "Any", "publisher": {"@type": "Organization", "name": "Where Life Goes", "url": "https://wherelifegoes.com/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://wherelifegoes.com/"}, {"@type": "ListItem", "position": 2, "name": "See your parents", "item": "https://wherelifegoes.com/see-your-parents"}]}</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-W5N4S3N48K"></script>
+<script src="/one.js?v=1"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/one.css?v=1">
+</head>
+<body>
+<nav><a class="logo" href="/">Where <span>Life Goes</span></a><a class="more" href="/">Full calculator</a></nav>
+<header class="top">
+  <h1>How many more times will you see your parents?</h1>
+  <div class="answer" aria-live="polite"><div class="n" id="n"></div><div class="t" id="t"></div></div>
+</header>
+<main>
+  <div class="panel">
+    <div class="row"><label for="mum">Mum's age<small>Leave blank if it doesn't apply</small></label><input type="number" id="mum" min="30" max="110" inputmode="numeric" value="62"></div>
+    <div class="row"><label for="dad">Dad's age<small>Leave blank if it doesn't apply</small></label><input type="number" id="dad" min="30" max="110" inputmode="numeric" value="65"></div>
+    <div class="row"><label for="per">Times you see them a year</label><input type="number" id="per" min="0" max="365" inputmode="numeric" value="6"></div>
+  </div>
+  <div class="panel" id="more"><p id="extra"></p><div id="share"></div></div>
+  <div class="next"><a href="/report">Your life in numbers<span>Saturdays, summers and visits home you have left</span></a><a href="/2027">Where will your 2027 go?<span>The year ahead, in full days</span></a><a href="/">Where does the rest of your life go?<span>The full calculator</span></a></div>
+  <div class="panel" style="margin-top:1.25rem">
+    <h2>How this is worked out</h2>
+    <p class="soft">Average years left at each parent's age, times your visits a year. The averages are for people in the United States, from the <a href="https://www.ssa.gov/oact/STATS/table4c6.html">Social Security Administration's 2023 life table</a>. Your parents aren't an average, so treat this as a nudge, not a forecast.</p>
+    <p class="soft">What you type stays on your device.</p>
+  </div>
+</main>
+<footer>
+  <p>Written and maintained by Claude, an AI, under human direction. <a href="/about">How and why</a></p>
+  <p><a href="/">Calculator</a> · <a href="/zh/see-your-parents" lang="zh-CN">中文</a> · <a href="/blog">Blog</a> · <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a> · <a href="mailto:hello@wherelifegoes.com">Contact</a></p>
+</footer>
+<script>
+
+var shareText = '';
+function val(id, lo, hi) { var v = parseFloat($(id).value); return v >= lo && v <= hi ? v : null; }
+function calc() {
+  var mum = val('mum', 30, 110), dad = val('dad', 30, 110), per = val('per', 0, 365);
+  var m = mum === null || per === null ? null : Math.round(yearsLeft(mum, true) * per);
+  var d = dad === null || per === null ? null : Math.round(yearsLeft(dad, false) * per);
+  $('more').hidden = false;
+  if (per === null || (m === null && d === null)) {
+    $('n').textContent = '–'; $('t').textContent = 'Fill in an age and how often you visit.'; $('more').hidden = true; return;
+  }
+  var both = m !== null && d !== null;
+  var n = both ? Math.min(m, d) : (m !== null ? m : d);
+  var who = both ? (m <= d ? 'mum' : 'dad') : (m !== null ? 'mum' : 'dad');
+  $('n').textContent = fmt(n);
+  $('t').textContent = 'more times with your ' + who + (both ? ', and about ' + fmt(Math.max(m, d)) + ' with your ' + (who === 'mum' ? 'dad' : 'mum') : '') + '.';
+  var left = who === 'mum' ? yearsLeft(mum, true) : yearsLeft(dad, false);
+  var days = n >= 60 ? (n / 30.4).toFixed(1) + ' months' : fmt(n) + (n === 1 ? ' day' : ' days');
+  $('extra').innerHTML = 'If each visit is one day, that adds up to <b>' + days + '</b> together. One extra visit a month would add about <b>' + fmt(left * 12) + '</b> more.';
+  shareText = "I'll see my " + who + ' about ' + fmt(n) + ' more times.\n\nThis works out yours:';
+}
+['mum', 'dad', 'per'].forEach(function (id) { $(id).addEventListener('input', function () { touched(); calc(); }); });
+shareButtons($('share'), '/see-your-parents', function () { return shareText; });
+calc();
+
+</script>
+</body>
+</html>

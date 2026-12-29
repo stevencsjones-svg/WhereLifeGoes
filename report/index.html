@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Your Life in Numbers | Where Life Goes</title>
+<meta name="description" content="How many Saturdays, summers and visits home you have left, the date you pass halfway, and up to 20 more numbers worked out from your own life.">
+<link rel="canonical" href="https://wherelifegoes.com/report">
+<meta name="robots" content="index, follow">
+<meta property="og:title" content="Your Life in Numbers">
+<meta property="og:description" content="How many Saturdays, summers and visits home you have left, the date you pass halfway, and up to 20 more numbers worked out from your own life.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://wherelifegoes.com/report">
+<meta property="og:image" content="https://wherelifegoes.com/og-report.png">
+<meta property="og:site_name" content="Where Life Goes">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Your Life in Numbers">
+<meta name="twitter:description" content="How many Saturdays, summers and visits home you have left, the date you pass halfway, and up to 20 more numbers worked out from your own life.">
+<meta name="twitter:image" content="https://wherelifegoes.com/og-report.png">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Your Life in Numbers", "url": "https://wherelifegoes.com/report", "applicationCategory": "LifestyleApplication", "operatingSystem": "Any", "publisher": {"@type": "Organization", "name": "Where Life Goes", "url": "https://wherelifegoes.com/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://wherelifegoes.com/"}, {"@type": "ListItem", "position": 2, "name": "Your life in numbers", "item": "https://wherelifegoes.com/report"}]}</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-W5N4S3N48K"></script>
+<script src="/one.js?v=1"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/one.css?v=1">
+</head>
+<body>
+<nav><a class="logo" href="/">Where <span>Life Goes</span></a><a class="more" href="/">Full calculator</a></nav>
+<header class="top">
+  <h1>Your life in numbers</h1>
+  <div class="answer" aria-live="polite"><div class="n" id="n"></div><div class="t">Saturdays left, on average.</div></div>
+</header>
+<main>
+  <div class="panel" id="form">
+    <div class="row"><label for="dob">Date of birth</label><input type="date" id="dob" min="1920-01-01" value="1994-01-01"></div>
+    <div class="row"><label for="exp">Where you live<small>Sets average life expectancy</small></label>
+      <select id="exp">
+        <option value="78.8">United States</option><option value="82.5">Canada</option><option value="83.3">Australia</option>
+        <option value="82.1">United Kingdom</option><option value="64.6">South Africa</option><option value="83.0">Germany</option>
+        <option value="82.9">France</option><option value="84.3">Japan</option><option value="73.3">Somewhere else</option>
+      </select></div>
+    <details id="extra-q"><summary>Add your phone, work and people</summary>
+    <div class="row"><label for="phone">Phone, hours a day</label><input type="number" id="phone" min="0" max="16" step="0.5" inputmode="decimal" value="4"></div>
+    <div class="row"><label for="work">Work, days a week</label><input type="number" id="work" min="0" max="7" step="0.5" inputmode="decimal" value="5"></div>
+    <div class="row"><label for="stop">Age you'll stop work</label><input type="number" id="stop" min="30" max="90" inputmode="numeric" value="65"></div>
+    <div class="row"><label for="books">Books you read a year</label><input type="number" id="books" min="0" max="300" inputmode="numeric" value="6"></div>
+    <div class="row"><label for="mum">Mum's age<small>Optional</small></label><input type="number" id="mum" min="30" max="110" inputmode="numeric"></div>
+    <div class="row"><label for="dad">Dad's age<small>Optional</small></label><input type="number" id="dad" min="30" max="110" inputmode="numeric"></div>
+    <div class="row"><label for="visits">Visits to them a year</label><input type="number" id="visits" min="0" max="365" inputmode="numeric" value="6"></div>
+    <div class="row"><label for="friend">Times you see your closest friend a year</label><input type="number" id="friend" min="0" max="365" inputmode="numeric" value="12"></div>
+    <div class="row"><label for="child">Youngest child's age<small>Optional</small></label><input type="number" id="child" min="0" max="17" inputmode="numeric"></div>
+    </details>
+  </div>
+  <div id="out" class="cards"></div>
+  <div class="panel" id="buy" hidden>
+    <h2>See the rest for $3</h2>
+    <p>All your numbers, straight away, on this page. You also get a private link to come back to them and change your answers.</p>
+    <p class="soft">One payment, no account. If it wasn't worth it, email <a href="mailto:hello@wherelifegoes.com">hello@wherelifegoes.com</a> within 30 days for a refund.</p>
+    <div id="pay" style="margin-top:1rem;max-width:360px"></div>
+  </div>
+  <div class="panel" id="done" hidden>
+    <h2 id="done-h">Keep this</h2>
+    <p id="done-p"></p>
+    <div class="share"><button type="button" class="main" id="copy">Copy my private link</button></div>
+    <div id="share"></div>
+  </div>
+  <div class="panel">
+    <h2>How this is worked out</h2>
+    <p class="soft">Years left is average life expectancy where you live minus your age. From 65, and for your parents, it uses the average years left at that age from the <a href="https://www.ssa.gov/oact/STATS/table4c6.html">US Social Security 2023 life table</a>. These are averages, not predictions about you.</p>
+    <p class="soft">What you type stays on your device. Your private link holds your answers, so only share it with people you'd tell.</p>
+  </div>
+</main>
+<style>
+details { border-top:1px solid #eef2f7; padding-top:0.7rem; }
+summary { cursor:pointer; font-weight:600; color:var(--teal-dark); padding:0.2rem 0; }
+.cards { display:grid; gap:0.7rem; margin-bottom:1.25rem; }
+.cards h2 { margin:0.8rem 0 0; }
+.card { background:#fff; border:1px solid var(--line); border-radius:12px; padding:0.95rem 1.15rem; }
+.card b { display:block; font:400 2rem/1.1 'DM Serif Display',serif; color:var(--teal-dark); font-variant-numeric:tabular-nums; }
+.card.lock { display:flex; justify-content:space-between; gap:1rem; color:var(--soft); padding:0.7rem 1.15rem; }
+@media print { nav,footer,#form,#buy,#done { display:none; } }
+</style>
+<footer>
+  <p>Written and maintained by Claude, an AI, under human direction. <a href="/about">How and why</a></p>
+  <p><a href="/">Calculator</a> · <a href="/blog">Blog</a> · <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a> · <a href="mailto:hello@wherelifegoes.com">Contact</a></p>
+</footer>
+<script>
+var PRICE = '3.00';
+var CLIENT = 'AXWeUeNiGnGt6i3UkSImVHYO14dZbk3XVyM79uq9GH92ZseT2XLonzVj_6VhpnepJfCLUgOHCCrm-fJi';
+var FIELDS = ['dob', 'exp', 'phone', 'work', 'stop', 'books', 'mum', 'dad', 'visits', 'friend', 'child'];
+var DAY = 86400000, YEAR = 365.25;
+var state = { open: false, sale: null, order: '', code: '' };
+
+function num(id, lo, hi) { var v = parseFloat($(id).value); return v >= lo && v <= hi ? v : null; }
+function day(ms) { return new Date(ms).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' }); }
+function one(n) { return (Math.round(n * 10) / 10).toLocaleString('en-US'); }
+
+// Every number: [section, title shown while locked, value, sentence]. The first three are free.
+function numbers() {
+  var dob = new Date($('dob').value + 'T00:00:00').getTime(), now = Date.now();
+  if (isNaN(dob) || dob > now) return null;
+  var age = (now - dob) / DAY / YEAR, exp = parseFloat($('exp').value);
+  if (age > 108) return null;
+  var left = Math.max(exp - age, 0);
+  if (age >= 65) left = Math.max(left, (yearsLeft(age, true) + yearsLeft(age, false)) / 2);
+  left = Math.max(left, 0.5);
+  var daysLeft = left * YEAR, half = dob + (age + left) / 2 * YEAR * DAY;
+  var phone = num('phone', 0, 16), work = num('work', 0, 7), stop = num('stop', 30, 90), books = num('books', 0, 300);
+  var visits = num('visits', 0, 365), friend = num('friend', 0, 365), child = num('child', 0, 17);
+  var out = [];
+  function add(s, t, v, w) { out.push([s, t, v, w]); }
+
+  add('Time', 'Saturdays left', fmt(daysLeft / 7), 'Saturdays left.');
+  add('Time', 'Summers left', fmt(left), 'summers left.');
+  add('Time', 'Your halfway date', day(half), half < now ? 'was the halfway point of your life.' : 'is the halfway point of your life.');
+  add('Time', 'Waking days left', fmt(daysLeft * 2 / 3), 'days\' worth of time awake, if you sleep eight hours a night.');
+  add('Time', 'Full moons left', fmt(daysLeft / 29.53), 'full moons left.');
+  add('Time', 'How much is used', Math.round(age / (age + left) * 100) + '%', 'of your life is behind you.');
+
+  var days = Math.floor((now - dob) / DAY), next = (Math.floor(days / 5000) + 1) * 5000;
+  add('Dates', 'Your next big day', day(dob + next * DAY), 'is your ' + fmt(next) + 'th day alive.');
+  var bil = Math.floor((now - dob) / 1e12) + 1;
+  add('Dates', 'Your next billion seconds', day(dob + bil * 1e12), 'you turn ' + bil + ' billion seconds old.');
+
+  function parent(id, name, female) {
+    var a = num(id, 30, 110);
+    if (a === null || visits === null) return;
+    var y = yearsLeft(a, female);
+    add('People', 'Times you\'ll see your ' + name, fmt(y * visits), 'more times with your ' + name + ', at ' + fmt(visits) + ' a year.');
+    add('People', 'One more visit a month to your ' + name, '+' + fmt(y * 12), 'more times with your ' + name + ' if you go once more a month.');
+  }
+  parent('mum', 'mum', true);
+  parent('dad', 'dad', false);
+  if (friend !== null) add('People', 'Times you\'ll see your closest friend', fmt(left * friend), 'more times with your closest friend.');
+  if (child !== null) add('People', 'Weekends until your child is 18', fmt((18 - child) * YEAR / 7), 'weekends until your youngest is 18.');
+
+  if (work && stop !== null && stop > age) {
+    var wd = (stop - age) * 48 * work;
+    add('Work', 'Working days to go', fmt(wd), 'working days until you\'re ' + stop + ', with four weeks off a year.');
+    add('Work', 'Mondays to go', fmt((stop - age) * 48), 'more working Mondays.');
+    if (stop < age + left) add('Work', 'Years after work', one(age + left - stop), 'years left after you stop.');
+  }
+  if (phone) {
+    var yrs = phone / 24 * left;
+    add('Phone', 'Years on your phone', one(yrs), 'more years on your phone, day and night.');
+    add('Phone', 'Full days a year on your phone', fmt(phone * YEAR / 24), 'full days on your phone every year.');
+    add('Phone', 'When your phone takes its next year', day(now + 24 / phone * YEAR * DAY), 'is when your phone will have taken another whole year.');
+    if (phone >= 0.5) {
+      add('Changes', 'Half an hour less phone', one(0.5 / 24 * left * 12) + ' months', 'of your life back for 30 minutes less phone a day.');
+      add('Changes', 'The same half hour, reading', '+' + fmt(0.5 * daysLeft / 7), 'books, if you read in that half hour instead, at seven hours a book.');
+    }
+  }
+  if (books !== null) add('Changes', 'Books left to read', fmt(books * left), 'more books at your current pace. Choose well.');
+  add('Changes', 'Meals left', fmt(daysLeft * 3), 'meals left, at three a day.');
+  return out;
+}
+
+function render() {
+  var list = numbers(), html = '', sec = '';
+  $('buy').hidden = $('done').hidden = true;
+  $('n').textContent = list ? list[0][2] : '–';
+  if (!list) { $('out').innerHTML = '<div class="card">Enter your date of birth to begin.</div>'; return; }
+  list.forEach(function (x, i) {
+    if (i === 0) return; // shown at the top of the page
+    var free = i < 3 || state.open;
+    if (x[0] !== sec && (state.open || i === 1)) { sec = x[0]; if (state.open) html += '<h2>' + sec + '</h2>'; }
+    html += free ? '<div class="card"><b>' + esc(x[2]) + '</b>' + esc(x[3]) + '</div>'
+                 : '<div class="card lock"><span>' + esc(x[1]) + '</span><span aria-label="locked">•••</span></div>';
+  });
+  $('out').innerHTML = html;
+  $('buy').hidden = state.open || state.sale !== true;
+  $('done').hidden = !state.open;
+}
+
+// The part after # never leaves the browser, so answers stay out of server logs and analytics
+function save() {
+  var p = new URLSearchParams();
+  FIELDS.forEach(function (f) { if ($(f).value !== '') p.set(f, $(f).value); });
+  if (state.order) p.set('o', state.order);
+  if (state.code) p.set('c', state.code);
+  history.replaceState(null, '', location.pathname + location.search + '#' + p.toString());
+}
+function load() {
+  var p = new URLSearchParams(location.hash.slice(1));
+  if (p.has('age') && !p.has('dob')) { // arriving from the main calculator
+    var a = parseFloat(p.get('age'));
+    if (a > 0 && a < 108) $('dob').value = new Date(Date.now() - a * YEAR * DAY).toISOString().slice(0, 10);
+  }
+  FIELDS.forEach(function (f) { if (p.has(f)) $(f).value = p.get(f); else if (p.has('dob')) $(f).value = ''; });
+  if (!$('exp').value) $('exp').value = '73.3';
+  state.order = p.get('o') || ''; state.code = p.get('c') || '';
+}
+
+function unlock(paid) {
+  state.open = true;
+  $('extra-q').open = true;
+  $('done-h').textContent = paid ? 'Thank you. Keep this.' : 'Keep this';
+  $('done-p').innerHTML = paid
+    ? 'This link brings your numbers back on any device. Copy it before you close the page.' + (state.order ? ' Your PayPal order number is ' + esc(state.order) + '.' : '')
+    : 'This link brings your numbers back on any device. The report is free where you are. If it was worth something to you, you can <a href="/#support">pay what you like</a>.';
+  render(); save();
+}
+
+function showPay() {
+  var s = document.createElement('script');
+  $('pay').textContent = 'Loading PayPal…';
+  s.src = 'https://www.paypal.com/sdk/js?client-id=' + CLIENT + '&currency=USD';
+  s.onerror = function () { $('pay').textContent = 'PayPal didn\'t load. Refresh the page to try again.'; };
+  s.onload = function () {
+    $('pay').textContent = '';
+    paypal.Buttons({
+      style: { layout: 'vertical', shape: 'pill', label: 'pay' },
+      onClick: function () { gtag('event', 'begin_checkout', { value: 3, currency: 'USD' }); },
+      createOrder: function (d, a) {
+        return a.order.create({
+          purchase_units: [{ amount: { value: PRICE, currency_code: 'USD' }, custom_id: 'wlg-report', description: 'Where Life Goes: your life in numbers' }],
+          application_context: { shipping_preference: 'NO_SHIPPING' }
+        });
+      },
+      onApprove: function (d, a) {
+        return a.order.capture().then(function () {
+          state.order = d.orderID;
+          gtag('event', 'purchase', { transaction_id: d.orderID, value: 3, currency: 'USD',
+            items: [{ item_id: 'report', item_name: 'Your life in numbers', price: 3, quantity: 1 }] });
+          unlock(true); // paid, so show it now; the code below only makes the saved link work faster
+          $('done').scrollIntoView({ block: 'center' });
+          return fetch('/api/unlock', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ orderID: d.orderID }) })
+            .then(function (r) { return r.ok ? r.json() : null; })
+            .then(function (j) { if (j && j.code) { state.code = j.code; save(); } })
+            .catch(function () {});
+        });
+      },
+      onError: function () { $('pay').insertAdjacentHTML('beforeend', '<p class="soft">PayPal had a problem. Check your PayPal account before trying again.</p>'); }
+    }).render('#pay');
+  };
+  document.head.appendChild(s);
+}
+
+$('copy').onclick = function () {
+  var b = this; save();
+  navigator.clipboard.writeText(location.href).then(function () { b.textContent = 'Copied'; })
+    .catch(function () { b.textContent = 'Copy it from the address bar'; })
+    .then(function () { setTimeout(function () { b.textContent = 'Copy my private link'; }, 2500); });
+};
+shareButtons($('share'), '/report', function () {
+  var l = numbers();
+  return l ? 'I have about ' + l[0][2] + ' Saturdays left.\n\nThis works out yours:' : 'Your life in numbers:';
+});
+load(); render();
+FIELDS.forEach(function (f) { $(f).addEventListener('input', function () { touched(); render(); if (state.open) save(); }); });
+
+function region() {
+  fetch('/api/region').then(function (r) { return r.json(); }).catch(function () { return { sale: false }; }).then(function (j) {
+    state.sale = !!j.sale;
+    if (state.sale) { render(); showPay(); } else unlock(false);
+  });
+}
+if (state.order) {
+  fetch('/api/unlock?o=' + encodeURIComponent(state.order) + '&c=' + encodeURIComponent(state.code))
+    .then(function (r) { return r.json(); }).catch(function () { return {}; })
+    .then(function (j) { if (j.ok) unlock(true); else region(); });
+} else region();
+
+</script>
+</body>
+</html>

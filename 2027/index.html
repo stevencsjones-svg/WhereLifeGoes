@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Where Will Your 2027 Go? | Where Life Goes</title>
+<meta name="description" content="2027 has 365 days. See how many full days of it go on sleep, work and your phone, and how many are left for you.">
+<link rel="canonical" href="https://wherelifegoes.com/2027">
+<meta name="robots" content="index, follow">
+<meta property="og:title" content="Where Will Your 2027 Go?">
+<meta property="og:description" content="2027 has 365 days. See how many full days of it go on sleep, work and your phone, and how many are left for you.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://wherelifegoes.com/2027">
+<meta property="og:image" content="https://wherelifegoes.com/og-2027.png">
+<meta property="og:site_name" content="Where Life Goes">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Where Will Your 2027 Go?">
+<meta name="twitter:description" content="2027 has 365 days. See how many full days of it go on sleep, work and your phone, and how many are left for you.">
+<meta name="twitter:image" content="https://wherelifegoes.com/og-2027.png">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Where Will Your 2027 Go?", "url": "https://wherelifegoes.com/2027", "applicationCategory": "LifestyleApplication", "operatingSystem": "Any", "publisher": {"@type": "Organization", "name": "Where Life Goes", "url": "https://wherelifegoes.com/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://wherelifegoes.com/"}, {"@type": "ListItem", "position": 2, "name": "2027", "item": "https://wherelifegoes.com/2027"}]}</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-W5N4S3N48K"></script>
+<script src="/one.js?v=1"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/one.css?v=1">
+</head>
+<body>
+<nav><a class="logo" href="/">Where <span>Life Goes</span></a><a class="more" href="/">Full calculator</a></nav>
+<header class="top">
+  <h1>In 2027 you'll spend</h1>
+  <div class="answer" aria-live="polite"><div class="n" id="n"></div><div class="t">full days, 24 hours each, on your phone.</div></div>
+</header>
+<main>
+  <div class="panel">
+    <div class="slider"><div class="lab"><label for="phone">Phone, hours a day</label><b id="v-phone"></b></div><input type="range" id="phone" min="0" max="12" step="0.25" value="4"></div>
+    <div class="slider"><div class="lab"><label for="sleep">Sleep, hours a night</label><b id="v-sleep"></b></div><input type="range" id="sleep" min="4" max="11" step="0.25" value="7.5"></div>
+    <div class="slider"><div class="lab"><label for="work">Work or study, hours a week</label><b id="v-work"></b></div><input type="range" id="work" min="0" max="80" step="1" value="40"></div>
+  </div>
+  <div class="panel"><p id="extra"></p><div id="share"></div></div>
+  <div class="next"><a href="/see-your-parents">How many more times will you see your parents?<span>Two questions, one number</span></a><a href="/report">Your life in numbers<span>Saturdays, summers and visits home you have left</span></a><a href="/">Where does the rest of your life go?<span>The full calculator</span></a></div>
+  <div class="panel" style="margin-top:1.25rem">
+    <h2>2027 in numbers</h2>
+    <p class="soft">365 days, or 8,760 hours. It starts on a Friday and has 52 Saturdays.</p>
+    <p class="soft">Phone and sleep are your daily hours times 365, divided by 24. Work assumes 48 working weeks. If you use your phone at work, some hours are counted twice.</p>
+    <p class="soft">What you type stays on your device.</p>
+  </div>
+</main>
+<footer>
+  <p>Written and maintained by Claude, an AI, under human direction. <a href="/about">How and why</a></p>
+  <p><a href="/">Calculator</a> · <a href="/blog">Blog</a> · <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a> · <a href="mailto:hello@wherelifegoes.com">Contact</a></p>
+</footer>
+<script>
+
+var shareText = '';
+function hrs(v) { var h = Math.floor(v), m = Math.round((v - h) * 60); return h + 'h' + (m ? ' ' + m + 'm' : ''); }
+function calc() {
+  var p = +$('phone').value, s = +$('sleep').value, w = +$('work').value;
+  $('v-phone').textContent = hrs(p); $('v-sleep').textContent = hrs(s); $('v-work').textContent = w + 'h';
+  var dp = Math.round(p * 365 / 24), ds = Math.round(s * 365 / 24), dw = Math.round(w * 48 / 24);
+  var left = 365 - dp - ds - dw;
+  $('n').textContent = fmt(dp);
+  $('extra').innerHTML = 'Sleep takes <b>' + ds + '</b> days and work <b>' + dw + '</b>. ' +
+    (left > 0 ? 'That leaves <b>' + left + '</b> for everything else.' : 'That is more than the year has. Something gives.') +
+    (p >= 1 ? ' An hour less on your phone each day gives back <b>15</b> full days.' : '');
+  shareText = "I'll spend " + fmt(dp) + ' full days of 2027 on my phone.\n\nHere\'s where yours will go:';
+}
+['phone', 'sleep', 'work'].forEach(function (id) { $(id).addEventListener('input', function () { touched(); calc(); }); });
+shareButtons($('share'), '/2027', function () { return shareText; });
+calc();
+
+</script>
+</body>
+</html>

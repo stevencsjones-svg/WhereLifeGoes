@@ -1331,6 +1331,11 @@
   .keepsake-btn { flex:1 1 auto; border:1px solid #dce4ef; border-radius:50px; padding:0.7rem 1.1rem; font-size:0.9rem; font-weight:600; cursor:pointer; transition:transform 0.15s, box-shadow 0.15s; }
   .keepsake-btn.light { background:#f7f4ec; color:#0f1f3d; }
   .keepsake-btn.dark { background:#0f1f3d; color:#fff; }
+  .next-up { display: grid; gap: 0.7rem; margin: 1.5rem 0; }
+  .next-up a { display: block; background: #fff; border: 1px solid #dce4ef; border-radius: 12px; padding: 1rem 1.2rem; color: var(--navy); text-decoration: none; }
+  .next-up a:hover { border-color: var(--teal); }
+  .next-up strong, .next-up span { display: block; }
+  .next-up span { font-size: 0.88rem; color: #4a5e78; margin-top: 0.15rem; }
   .support { margin-top:1.25rem; padding:1.4rem 1.5rem; border:1px solid #dce4ef; border-radius:14px; background:#fff; }
   .support h3 { font-family:'DM Serif Display',serif; font-weight:400; font-size:1.25rem; color:#0f1f3d; margin-bottom:0.35rem; }
   .support p { font-size:0.9rem; color:#4a5e78; line-height:1.6; }
@@ -1428,8 +1433,8 @@
         <div class="field">
           <label for="country">Country</label>
           <select id="country" onchange="update()">
-            <option value="80.9">🌍 World average (73.3 yrs)</option>
-            <option value="78.8">🇿🇦 South Africa (64.6 yrs)</option>
+            <option value="73.3">🌍 World average (73.3 yrs)</option>
+            <option value="64.6">🇿🇦 South Africa (64.6 yrs)</option>
             <option value="78.8" selected>🇺🇸 United States (78.8 yrs)</option>
             <option value="82.1">🇬🇧 United Kingdom (82.1 yrs)</option>
             <option value="83.3">🇦🇺 Australia (83.3 yrs)</option>
@@ -1437,7 +1442,6 @@
             <option value="83.0">🇩🇪 Germany (83.0 yrs)</option>
             <option value="82.9">🇫🇷 France (82.9 yrs)</option>
             <option value="82.5">🇨🇦 Canada (82.5 yrs)</option>
-            <option value="73.3">🌍 Global average (73.3 yrs)</option>
           </select>
         </div>
       </div>
@@ -1694,6 +1698,13 @@
       <button class="share-btn" onclick="copyLink()">🔗 Copy link</button>
     </div>
     <div class="email-capture" id="email-capture" style="display:none"></div>
+
+    <!-- NEXT STEPS -->
+    <div class="next-up">
+      <a href="/report" id="report-link" onclick="openReport(this)"><strong>Your life in numbers</strong><span>Saturdays, summers and visits home you have left</span></a>
+      <a href="/see-your-parents"><strong>How many more times will you see your parents?</strong><span>Two questions, one number</span></a>
+      <a href="/2027"><strong>Where will your 2027 go?</strong><span>The year ahead, in full days</span></a>
+    </div>
 
     <!-- PAY WHAT YOU LIKE -->
     <div class="support" id="support">
@@ -2965,6 +2976,12 @@ function _rr(ctx, x, y, w, h, r) {
 function _spaced(ctx, text, x, y, sp) {
   let cx = x;
   for (const ch of text) { ctx.fillText(ch, cx, y); cx += ctx.measureText(ch).width + sp; }
+}
+
+// Carries the visitor's answers to the report after the #, which browsers never send to a server
+function openReport(a) {
+  const v = getVals();
+  a.href = '/report#' + new URLSearchParams({ age: v.age, exp: v.expectancy, phone: v.social }).toString();
 }
 
 function downloadPoster() {

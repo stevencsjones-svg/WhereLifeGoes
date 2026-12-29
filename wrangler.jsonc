@@ -1,15 +1,23 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "wherelifegoes",
+  "main": "worker/index.js",
   "compatibility_date": "2026-04-25",
   "observability": {
     "enabled": true
   },
   "assets": {
     "directory": ".",
+    "binding": "ASSETS",
+    // Only /api/* runs code; every page is served directly
+    "run_worker_first": ["/api/*"],
     // Serve /about (not /about/), matching the canonical tags, sitemap and internal links
     "html_handling": "drop-trailing-slash"
   },
+  // Checks report payments with PayPal. Lives in the sendmeonedollar repository, counter/
+  "services": [
+    { "binding": "PAYMENTS", "service": "sendmeonedollar-counter", "entrypoint": "Payments" }
+  ],
   "compatibility_flags": [
     "nodejs_compat"
   ]

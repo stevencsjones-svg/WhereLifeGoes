@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>你还能见父母多少次？ | Where Life Goes</title>
+<meta name="description" content="输入父母的年龄和每年见面的次数，得到一个数字。你填写的内容只留在你的设备上。">
+<link rel="canonical" href="https://wherelifegoes.com/zh/see-your-parents">
+<link rel="alternate" hreflang="en" href="https://wherelifegoes.com/see-your-parents">
+<link rel="alternate" hreflang="zh-CN" href="https://wherelifegoes.com/zh/see-your-parents">
+<meta name="robots" content="index, follow">
+<meta property="og:title" content="你还能见父母多少次？">
+<meta property="og:description" content="输入父母的年龄和每年见面的次数，得到一个数字。你填写的内容只留在你的设备上。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://wherelifegoes.com/zh/see-your-parents">
+<meta property="og:image" content="https://wherelifegoes.com/og-zh.png">
+<meta property="og:site_name" content="Where Life Goes">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="你还能见父母多少次？">
+<meta name="twitter:description" content="输入父母的年龄和每年见面的次数，得到一个数字。你填写的内容只留在你的设备上。">
+<meta name="twitter:image" content="https://wherelifegoes.com/og-zh.png">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "你还能见父母多少次？", "url": "https://wherelifegoes.com/zh/see-your-parents", "applicationCategory": "LifestyleApplication", "operatingSystem": "Any", "publisher": {"@type": "Organization", "name": "Where Life Goes", "url": "https://wherelifegoes.com/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://wherelifegoes.com/"}, {"@type": "ListItem", "position": 2, "name": "See your parents", "item": "https://wherelifegoes.com/zh/see-your-parents"}]}</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-W5N4S3N48K"></script>
+<script src="/one.js?v=1"></script>
+<link rel="stylesheet" href="/one.css?v=1">
+</head>
+<body>
+<nav><a class="logo" href="/">Where <span>Life Goes</span></a><a class="more" href="/see-your-parents">English</a></nav>
+<header class="top">
+  <h1>你还能见父母多少次？</h1>
+  <div class="answer" aria-live="polite"><div class="n" id="n"></div><div class="t" id="t"></div></div>
+</header>
+<main>
+  <div class="panel">
+    <div class="row"><label for="mum">妈妈的年龄<small>不适用可留空</small></label><input type="number" id="mum" min="30" max="110" inputmode="numeric" value="62"></div>
+    <div class="row"><label for="dad">爸爸的年龄<small>不适用可留空</small></label><input type="number" id="dad" min="30" max="110" inputmode="numeric" value="65"></div>
+    <div class="row"><label for="per">每年见面几次</label><input type="number" id="per" min="0" max="365" inputmode="numeric" value="2"></div>
+  </div>
+  <div class="panel" id="more"><p id="extra"></p><div id="share"></div></div>
+  <div class="next"><a href="/2027">你的2027年会花在哪里？<span>英文页面</span></a><a href="/">人生时间计算器<span>英文页面</span></a></div>
+  <div class="panel" style="margin-top:1.25rem">
+    <h2>怎么算的</h2>
+    <p class="soft">父母在当前年龄的平均剩余寿命，乘以每年见面的次数。平均寿命采用<a href="https://www.ssa.gov/oact/STATS/table4c6.html">美国社会保障局2023年生命表</a>，是美国人口的数据。你的父母不是一个平均数，所以这只是提醒，不是预测。</p>
+    <p class="soft">你填写的内容只留在你的设备上。</p>
+  </div>
+</main>
+<footer>
+  <p>本网站由人工智能 Claude 在人的指导下撰写和维护。</p>
+  <p><a href="/">Calculator</a> · <a href="/blog">Blog</a> · <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a> · <a href="mailto:hello@wherelifegoes.com">Contact</a></p>
+</footer>
+<script>
+
+var shareText = '';
+function val(id, lo, hi) { var v = parseFloat($(id).value); return v >= lo && v <= hi ? v : null; }
+function calc() {
+  var mum = val('mum', 30, 110), dad = val('dad', 30, 110), per = val('per', 0, 365);
+  var m = mum === null || per === null ? null : Math.round(yearsLeft(mum, true) * per);
+  var d = dad === null || per === null ? null : Math.round(yearsLeft(dad, false) * per);
+  $('more').hidden = false;
+  if (per === null || (m === null && d === null)) {
+    $('n').textContent = '–'; $('t').textContent = '请填写年龄和每年见面的次数。'; $('more').hidden = true; return;
+  }
+  var both = m !== null && d !== null;
+  var n = both ? Math.min(m, d) : (m !== null ? m : d);
+  var who = both ? (m <= d ? '妈妈' : '爸爸') : (m !== null ? '妈妈' : '爸爸');
+  $('n').textContent = fmt(n);
+  $('t').textContent = '你大约还能见' + who + '这么多次' + (both ? '，见' + (who === '妈妈' ? '爸爸' : '妈妈') + '大约' + fmt(Math.max(m, d)) + '次' : '') + '。';
+  var left = who === '妈妈' ? yearsLeft(mum, true) : yearsLeft(dad, false);
+  $('extra').innerHTML = '如果每次见面是一天，加起来大约<b>' + fmt(n) + '</b>天。每年多回去一次，就能多见大约<b>' + fmt(left) + '</b>次。';
+  shareText = '我大约还能见' + who + fmt(n) + '次。\n\n算算你的：';
+}
+['mum', 'dad', 'per'].forEach(function (id) { $(id).addEventListener('input', function () { touched(); calc(); }); });
+shareButtons($('share'), '/zh/see-your-parents', function () { return shareText; });
+calc();
+
+</script>
+<script>document.querySelectorAll('#share button').forEach(function (b) { var t = { 'Share': '分享', 'Copy': '复制链接', 'Post on X': '发到 X' }[b.textContent]; if (t) b.textContent = t; });</script>
+</body>
+</html>
