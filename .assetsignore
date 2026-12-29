@@ -1,0 +1,9 @@
+# Files that must not be served on the public site
+backups
+README.md
+wrangler.jsonc
+.git
+.gitignore
+.assetsignore
+.wrangler
+.claude

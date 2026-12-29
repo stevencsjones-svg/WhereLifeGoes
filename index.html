@@ -127,7 +127,14 @@
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
-  gtag('config', 'G-W5N4S3N48K');
+  // Shared links carry the sender's calculator values in the address. Keep campaign tags only,
+  // so those values are never sent to Google Analytics.
+  (function () {
+    const kept = new URLSearchParams();
+    new URLSearchParams(location.search).forEach((v, k) => { if (/^(utm_|gclid$)/.test(k)) kept.append(k, v); });
+    const q = kept.toString();
+    gtag('config', 'G-W5N4S3N48K', { page_location: location.origin + location.pathname + (q ? '?' + q : '') });
+  })();
 </script>
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.0/chart.umd.min.js"></script>
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
@@ -2293,25 +2300,39 @@ function showToast(msg, duration = 2800) {
 }
 
 // ── SHARE ─────────────────────────────────────────────────────────────
+// Record which share/download button was used. Never sends the visitor's calculator values.
+function trackAction(name, method) {
+  try { gtag('event', name, { method: method, content_type: 'life_audit' }); } catch (e) {}
+}
+
+// Tag links so visits that come from a share show up as such in Analytics
+function shareHome(source) {
+  return `https://wherelifegoes.com/?utm_source=${source}&utm_medium=social&utm_campaign=share_button`;
+}
+
 function buildShareURL() {
   const vals = getVals();
   const params = CATEGORIES.map(c => `${c.id}=${vals[c.id]}`).join('&');
-  return `${location.origin}${location.pathname}?age=${vals.age}&expectancy=${vals.expectancy}&${params}`;
+  return `${location.origin}${location.pathname}?age=${vals.age}&expectancy=${vals.expectancy}&${params}&utm_source=copy_link&utm_medium=social&utm_campaign=share_button`;
 }
 
 function shareTwitter() {
-  const vals = getVals();
-  const text = encodeURIComponent(socialSentence(vals) + ' 👇');
-  window.open(`https://twitter.com/intent/tweet?text=${text}&url=${encodeURIComponent('https://wherelifegoes.com')}`, '_blank');
+  trackAction('share', 'x');
+  const text = encodeURIComponent(socialSentence(getVals()));
+  window.open(`https://twitter.com/intent/tweet?text=${text}&url=${encodeURIComponent(shareHome('x'))}`, '_blank');
 }
 
 function shareLinkedIn() {
-  window.open('https://www.linkedin.com/sharing/share-offsite/?url=https://wherelifegoes.com', '_blank');
+  trackAction('share', 'linkedin');
+  window.open(`https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(shareHome('linkedin'))}`, '_blank');
 }
 
 function copyLink() {
   const url = buildShareURL();
-  navigator.clipboard.writeText(url).then(() => showToast('✅ Link copied to clipboard!'));
+  navigator.clipboard.writeText(url).then(() => {
+    trackAction('share', 'copy_link');
+    showToast('✅ Link copied to clipboard!');
+  });
 }
 
 // ── SCREENSHOT ────────────────────────────────────────────────────────
@@ -2326,9 +2347,12 @@ function buildShareCard() {
     if (h > bigH) { bigH = h; bigCat = c; }
   });
   const bigYrs = fmtYears(bigH);
-  const cardSubj = (function(){ const n = getName(); return n ? `${n} will` : `I'll`; })();
-  document.getElementById('sc-headline').textContent =
-    `${cardSubj} spend ${bigYrs} years on ${bigCat.label.toLowerCase()}.`;
+  const cardName = getName();
+  const cardSubj = cardName ? `${cardName} will` : `I'll`;
+  const top = strikingStat(vals);
+  document.getElementById('sc-headline').textContent = top
+    ? `${cardSubj} spend ${yearsPhrase(top.years)} ${cardName ? top.theirs : top.mine}.`
+    : `${cardSubj} spend ${bigYrs} years on ${bigCat.label.toLowerCase()}.`;
   document.getElementById('sc-sub').textContent =
     `Out of ${remaining.toFixed(1)} years left · wherelifegoes.com`;
 
@@ -2372,6 +2396,7 @@ function captureScreenshot() {
     link.download = 'my-wherelifegoes.png';
     link.href = canvas.toDataURL('image/png');
     link.click();
+    trackAction('share', 'save_image');
     showToast('✅ Image saved! Share it anywhere.');
   }).catch(() => {
     showToast('❌ Screenshot failed — try copying the link instead.');
@@ -2593,49 +2618,52 @@ function getName() {
   return el ? sanitizeName(el.value) : '';
 }
 
-// Find the most dramatic, shareable contrast in the user's numbers
-function strikingPair(vals, remaining) {
-  const yrs = id => (vals[id] || 0) * 365.25 * remaining / 8766;
-  const pairs = [
-    { a:'social',  b:'exercise', tmpl:(x,y)=>`${x} years scrolling social media — and just ${y} exercising` },
-    { a:'tv',      b:'reading',  tmpl:(x,y)=>`${x} years in front of the TV — and just ${y} reading` },
-    { a:'commute', b:'hobbies',  tmpl:(x,y)=>`${x} years commuting — and just ${y} on the things they love` },
-    { a:'work',    b:'hobbies',  tmpl:(x,y)=>`${x} years working — and just ${y} on hobbies` },
-    { a:'social',  b:'exercise', tmpl:(x,y)=>`${x} years on social media — and just ${y} moving their body` },
-  ];
-  let best = null, bestGap = 0;
-  pairs.forEach(p => {
-    const x = yrs(p.a), y = yrs(p.b), gap = x - y;
-    if (x > 0.3 && gap > bestGap) { bestGap = gap; best = { p, x, y }; }
+// The number most particular to this visitor: the activity they raised furthest above the
+// calculator's starting value. If they raised nothing, social media, then sleep.
+const SHARE_PHRASES = {
+  sleep:    'asleep',
+  work:     'working',
+  commute:  'commuting',
+  social:   'scrolling social media',
+  tv:       'watching TV',
+  exercise: 'exercising',
+  reading:  'reading',
+  hobbies:  { mine: 'on my hobbies', yours: 'on your hobbies', theirs: 'on hobbies' },
+};
+
+function strikingStat(vals) {
+  const remaining = Math.max(vals.expectancy - vals.age, 0);
+  const stat = id => {
+    const p = SHARE_PHRASES[id];
+    const words = typeof p === 'string' ? { mine: p, yours: p, theirs: p } : p;
+    return { id, years: r1((vals[id] || 0) * 365.25 * remaining / 8766), ...words };
+  };
+  let best = null, bestRatio = 1;
+  Object.keys(SHARE_PHRASES).forEach(id => {
+    const start = parseFloat(document.getElementById(id).defaultValue) || 0.25;
+    const ratio = (vals[id] || 0) / start;
+    const st = stat(id);
+    if (st.years >= 0.5 && ratio > bestRatio) { bestRatio = ratio; best = st; }
   });
-  return best;
+  if (best) return best;
+  return ['social', 'sleep'].map(stat).find(st => st.years >= 0.5) || null;
 }
 
 function r1(n) { return Math.round(n * 10) / 10; }
+function yearsPhrase(n) { return `${n} more ${n === 1 ? 'year' : 'years'}`; }
 
 function socialSentence(vals) {
-  const remaining = Math.max(vals.expectancy - vals.age, 0);
-  const best = strikingPair(vals, remaining);
-  if (best) {
-    return `I just found out I'll spend ${best.p.tmpl(r1(best.x), r1(best.y))}. Where does your life actually go?`;
-  }
-  const sleep = r1((vals.sleep || 0) * 365.25 * remaining / 8766);
-  return `I'll spend ${sleep} years of my remaining life asleep. Where does your life actually go?`;
+  const top = strikingStat(vals);
+  if (!top) return 'I just added up where my life goes. This shows where yours goes:';
+  return `I'll spend ${yearsPhrase(top.years)} ${top.mine}.\n\nThis shows where the rest of your life goes:`;
 }
 
 function buildHook(vals) {
-  const remaining = Math.max(vals.expectancy - vals.age, 0);
-  const best = strikingPair(vals, remaining);
+  const top = strikingStat(vals);
   const name = getName();
-  const subj = name ? `${name}'ll` : `You'll`;
-  let text;
-  if (best) {
-    const tail = best.p.tmpl(r1(best.x), r1(best.y)).replace(/^[\d.]+ years /, '');
-    text = `${subj} spend <em>${r1(best.x)} years</em> ${tail}.`;
-  } else {
-    const sleep = r1((vals.sleep || 0) * 365.25 * remaining / 8766);
-    text = `${subj} spend <em>${sleep} years</em> of life asleep.`;
-  }
+  const text = top
+    ? `${name ? `${name} will` : `You'll`} spend <em>${yearsPhrase(top.years)}</em> ${name ? top.theirs : top.yours}.`
+    : `Here's where your life goes.`;
   const el = document.getElementById('result-hook');
   if (el) el.innerHTML = `<span class="hook-text">${text}</span><button class="hook-tweet" onclick="shareTwitter()">Post this on X →</button>`;
 }
@@ -2673,7 +2701,7 @@ function copyImage() {
   html2canvas(document.getElementById('share-card'), { scale: 2, useCORS: true, backgroundColor: null, logging: false })
     .then(canvas => canvas.toBlob(blob => {
       navigator.clipboard.write([new ClipboardItem({ 'image/png': blob })])
-        .then(() => showToast('✅ Card copied — paste it straight into a post.'))
+        .then(() => { trackAction('share', 'copy_image'); showToast('✅ Card copied — paste it straight into a post.'); })
         .catch(() => showToast('❌ Copy failed — try Save image instead.'));
     }, 'image/png'))
     .catch(() => showToast('❌ Copy failed — try Save image instead.'));
@@ -2959,6 +2987,7 @@ function downloadPoster() {
       a.href = URL.createObjectURL(b);
       a.click();
       setTimeout(() => URL.revokeObjectURL(a.href), 1500);
+      trackAction('poster_download', 'wallpaper');
       showToast('✅ Your poster is saved. Set it as your wallpaper.');
     }, 'image/png');
   };
@@ -3076,6 +3105,7 @@ function downloadKeepsake(theme) {
       a.href = URL.createObjectURL(b);
       a.click();
       setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+      trackAction('poster_download', `print_${theme}`);
       showToast('✅ Print-ready poster saved (12×18in · 300 DPI). Print it or frame it.');
     }, 'image/png');
   };
