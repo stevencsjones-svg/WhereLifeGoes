@@ -1,6 +1,6 @@
 /* Where Life Goes — minimal service worker for installability + offline shell.
-   Cache-first for the core shell, network-first for everything else. */
-const CACHE = 'wlg-v1';
+   Network-first; the cache is only used offline. Payment checks (/api/) are never cached. */
+const CACHE = 'wlg-v2';
 const CORE = [
   '/',
   '/index.html',
@@ -26,26 +26,15 @@ self.addEventListener('fetch', (e) => {
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
   // Only handle same-origin requests; let analytics/ads/fonts hit the network normally.
-  if (url.origin !== self.location.origin) return;
+  if (url.origin !== self.location.origin || url.pathname.startsWith('/api/')) return;
 
-  // Navigations: network-first, fall back to cached shell when offline.
-  if (req.mode === 'navigate') {
-    e.respondWith(
-      fetch(req).then((res) => {
+  e.respondWith(
+    fetch(req).then((res) => {
+      if (res.ok) {
         const copy = res.clone();
         caches.open(CACHE).then((c) => c.put(req, copy));
-        return res;
-      }).catch(() => caches.match(req).then((r) => r || caches.match('/')))
-    );
-    return;
-  }
-
-  // Other same-origin GETs: cache-first, then network.
-  e.respondWith(
-    caches.match(req).then((cached) => cached || fetch(req).then((res) => {
-      const copy = res.clone();
-      caches.open(CACHE).then((c) => c.put(req, copy));
+      }
       return res;
-    }).catch(() => cached))
+    }).catch(() => caches.match(req).then((r) => r || (req.mode === 'navigate' ? caches.match('/') : Response.error())))
   );
 });
