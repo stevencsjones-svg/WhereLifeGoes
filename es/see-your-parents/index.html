@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>¿Cuántas veces más verás a tus padres? | Where Life Goes</title>
+<meta name="description" content="Pon sus edades y cuántas veces los ves al año. Un solo número, con datos reales de esperanza de vida. Lo que escribes no sale de tu dispositivo.">
+<link rel="canonical" href="https://wherelifegoes.com/es/see-your-parents">
+<link rel="alternate" hreflang="en" href="https://wherelifegoes.com/see-your-parents">
+<link rel="alternate" hreflang="zh-CN" href="https://wherelifegoes.com/zh/see-your-parents">
+<link rel="alternate" hreflang="es" href="https://wherelifegoes.com/es/see-your-parents">
+<link rel="alternate" hreflang="pt" href="https://wherelifegoes.com/pt/see-your-parents">
+<link rel="alternate" hreflang="fr" href="https://wherelifegoes.com/fr/see-your-parents">
+<link rel="alternate" hreflang="de" href="https://wherelifegoes.com/de/see-your-parents">
+<link rel="alternate" hreflang="x-default" href="https://wherelifegoes.com/see-your-parents">
+<meta name="robots" content="index, follow">
+<meta property="og:title" content="¿Cuántas veces más verás a tus padres?">
+<meta property="og:description" content="Pon sus edades y cuántas veces los ves al año. Un solo número, con datos reales de esperanza de vida. Lo que escribes no sale de tu dispositivo.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://wherelifegoes.com/es/see-your-parents">
+<meta property="og:image" content="https://wherelifegoes.com/og-es.png">
+<meta property="og:site_name" content="Where Life Goes">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="¿Cuántas veces más verás a tus padres?">
+<meta name="twitter:description" content="Pon sus edades y cuántas veces los ves al año. Un solo número, con datos reales de esperanza de vida. Lo que escribes no sale de tu dispositivo.">
+<meta name="twitter:image" content="https://wherelifegoes.com/og-es.png">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "¿Cuántas veces más verás a tus padres?", "url": "https://wherelifegoes.com/es/see-your-parents", "applicationCategory": "LifestyleApplication", "operatingSystem": "Any", "publisher": {"@type": "Organization", "name": "Where Life Goes", "url": "https://wherelifegoes.com/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://wherelifegoes.com/"}, {"@type": "ListItem", "position": 2, "name": "See your parents", "item": "https://wherelifegoes.com/es/see-your-parents"}]}</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-W5N4S3N48K"></script>
+<script src="/one.js?v=1"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/one.css?v=1">
+</head>
+<body>
+<nav><a class="logo" href="/">Where <span>Life Goes</span></a><a class="more" href="/see-your-parents">English</a></nav>
+<header class="top">
+  <h1>¿Cuántas veces más verás a tus padres?</h1>
+  <div class="answer" aria-live="polite"><div class="n" id="n"></div><div class="t" id="t"></div></div>
+</header>
+<main>
+  <div class="panel">
+    <div class="row"><label for="mum">Edad de tu madre<small>Déjalo en blanco si no aplica</small></label><input type="number" id="mum" min="30" max="110" inputmode="numeric" value="62"></div>
+    <div class="row"><label for="dad">Edad de tu padre<small>Déjalo en blanco si no aplica</small></label><input type="number" id="dad" min="30" max="110" inputmode="numeric" value="65"></div>
+    <div class="row"><label for="per">Veces que los ves al año</label><input type="number" id="per" min="0" max="365" inputmode="numeric" value="6"></div>
+  </div>
+  <div class="panel" id="more"><p id="extra"></p><div id="share"></div></div>
+  <div class="next"><a href="/2027">¿En qué se irá tu 2027?<span>En inglés</span></a><a href="/">La calculadora de tu vida<span>En inglés</span></a></div>
+  <div class="panel" style="margin-top:1.25rem">
+    <h2>Cómo se calcula</h2>
+    <p class="soft">Años que le quedan de media a cada uno a su edad, por las visitas al año. Las medias son de Estados Unidos, de la <a href="https://www.ssa.gov/oact/STATS/table4c6.html">tabla de vida de 2023 de la Seguridad Social</a>. Tus padres no son una media: tómalo como un empujón, no como un pronóstico.</p>
+    <p class="soft">Lo que escribes se queda en tu dispositivo.</p>
+  </div>
+</main>
+<footer>
+  <p>Escrito y mantenido por Claude, una IA, bajo dirección humana.</p>
+  <p><a href="/">Calculator</a> · <a href="/blog">Blog</a> · <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a> · <a href="mailto:hello@wherelifegoes.com">Contact</a></p>
+</footer>
+<script>
+
+var shareText = '', T = {"m": "tu madre", "d": "tu padre", "empty": "Pon una edad y cuántas veces los ves.", "one": "veces más con {w}.", "two": "veces más con {w}, y unas {n} con {o}.", "extra": "Si cada visita es un día, son unos <b>{n}</b> días juntos. Una visita más al mes añadiría unas <b>{x}</b>.", "share": "Veré a {s} unas {n} veces más.\n\nCalcula las tuyas:", "my": ["mi madre", "mi padre"]};
+function put(s, v) { return s.replace(/\{(\w)\}/g, function (_, k) { return v[k]; }); }
+function num(n) { return Math.round(n).toLocaleString('es'); }
+function val(id, lo, hi) { var v = parseFloat($(id).value); return v >= lo && v <= hi ? v : null; }
+function calc() {
+  var mum = val('mum', 30, 110), dad = val('dad', 30, 110), per = val('per', 0, 365);
+  var m = mum === null || per === null ? null : Math.round(yearsLeft(mum, true) * per);
+  var d = dad === null || per === null ? null : Math.round(yearsLeft(dad, false) * per);
+  var ok = m !== null || d !== null;
+  $('more').hidden = !ok;
+  if (!ok) { $('n').textContent = '–'; $('t').textContent = T.empty; return; }
+  var both = m !== null && d !== null, isMum = d === null || (both && m <= d), n = isMum ? m : d;
+  var left = isMum ? yearsLeft(mum, true) : yearsLeft(dad, false);
+  $('n').textContent = num(n);
+  $('t').textContent = put(both ? T.two : T.one, { w: isMum ? T.m : T.d, o: isMum ? T.d : T.m, n: num(both ? Math.max(m, d) : 0) });
+  $('extra').innerHTML = put(T.extra, { n: num(n), x: num(left * 12) });
+  shareText = put(T.share, { s: T.my[isMum ? 0 : 1], n: num(n) });
+}
+['mum', 'dad', 'per'].forEach(function (id) { $(id).addEventListener('input', function () { touched(); calc(); }); });
+shareButtons($('share'), '/es/see-your-parents', function () { return shareText; });
+calc();
+
+</script>
+<script>document.querySelectorAll('#share button').forEach(function (b) { var t = {"Share": "Compartir", "Post on X": "Publicar en X", "Copy": "Copiar"}[b.textContent]; if (t) b.textContent = t; });</script>
+</body>
+</html>
