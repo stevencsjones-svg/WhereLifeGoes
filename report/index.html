@@ -57,11 +57,12 @@
   </div>
   <div id="out" class="cards"></div>
   <div class="panel" id="buy" hidden>
-    <h2>See the rest for $3</h2>
+    <h2>See <span id="buy-n">16</span> more for $3</h2>
     <p>All your numbers, straight away, on this page. You also get a private link to come back to them and change your answers.</p>
     <p class="soft">One payment, no account. If it wasn't worth it, email <a href="mailto:hello@wherelifegoes.com">hello@wherelifegoes.com</a> within 30 days for a refund.</p>
     <div id="pay" style="margin-top:1rem;max-width:360px"></div>
   </div>
+  <div id="locked" class="cards"></div>
   <div class="panel" id="done" hidden>
     <h2 id="done-h">Keep this</h2>
     <p id="done-p"></p>
@@ -160,18 +161,20 @@ function numbers() {
 }
 
 function render() {
-  var list = numbers(), html = '', sec = '';
+  var list = numbers(), html = '', locked = '', sec = '';
   $('buy').hidden = $('done').hidden = true;
   $('n').textContent = list ? list[0][2] : '–';
-  if (!list) { $('out').innerHTML = '<div class="card">Enter your date of birth to begin.</div>'; return; }
+  if (!list) { $('locked').innerHTML = ''; $('out').innerHTML = '<div class="card">Enter your date of birth to begin.</div>'; return; }
   list.forEach(function (x, i) {
     if (i === 0) return; // shown at the top of the page
     var free = i < 3 || state.open;
     if (x[0] !== sec && (state.open || i === 1)) { sec = x[0]; if (state.open) html += '<h2>' + sec + '</h2>'; }
-    html += free ? '<div class="card"><b>' + esc(x[2]) + '</b>' + esc(x[3]) + '</div>'
-                 : '<div class="card lock"><span>' + esc(x[1]) + '</span><span aria-label="locked">•••</span></div>';
+    if (free) html += '<div class="card"><b>' + esc(x[2]) + '</b>' + esc(x[3]) + '</div>';
+    else locked += '<div class="card lock"><span>' + esc(x[1]) + '</span><span aria-label="locked">•••</span></div>';
   });
   $('out').innerHTML = html;
+  $('locked').innerHTML = locked;
+  $('buy-n').textContent = list.length - 3;
   $('buy').hidden = state.open || state.sale !== true;
   $('done').hidden = !state.open;
 }
