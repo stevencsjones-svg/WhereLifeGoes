@@ -1331,6 +1331,16 @@
   .keepsake-btn { flex:1 1 auto; border:1px solid #dce4ef; border-radius:50px; padding:0.7rem 1.1rem; font-size:0.9rem; font-weight:600; cursor:pointer; transition:transform 0.15s, box-shadow 0.15s; }
   .keepsake-btn.light { background:#f7f4ec; color:#0f1f3d; }
   .keepsake-btn.dark { background:#0f1f3d; color:#fff; }
+  .support { margin-top:1.25rem; padding:1.4rem 1.5rem; border:1px solid #dce4ef; border-radius:14px; background:#fff; }
+  .support h3 { font-family:'DM Serif Display',serif; font-weight:400; font-size:1.25rem; color:#0f1f3d; margin-bottom:0.35rem; }
+  .support p { font-size:0.9rem; color:#4a5e78; line-height:1.6; }
+  .support-amounts { display:flex; gap:0.6rem; flex-wrap:wrap; margin-top:0.9rem; }
+  .support-amounts button { border:1px solid #cfd9e6; border-radius:50px; background:#fff; color:#0f1f3d; font:600 0.95rem 'DM Sans',sans-serif; padding:0.6rem 1.25rem; cursor:pointer; }
+  .support-amounts button:hover, .support-amounts button[aria-pressed="true"] { border-color:#12867f; color:#12867f; background:#eaf6f5; }
+  .support-other { margin-top:0.8rem; font-size:0.9rem; color:#4a5e78; }
+  .support-other input { width:6rem; font:inherit; padding:0.5rem 0.7rem; border:1px solid #cfd9e6; border-radius:8px; }
+  #support-pay { max-width:340px; margin-top:1rem; }
+  .support-link { display:inline-block; margin-top:0.9rem; font-size:0.9rem; font-weight:600; color:#12867f; }
   .keepsake-btn:hover { transform:translateY(-1px); box-shadow:0 6px 18px rgba(15,31,61,0.15); }
 </style>
 </head>
@@ -1644,6 +1654,7 @@
           <button class="keepsake-btn light" onclick="downloadKeepsake('light')">⬇ Print-ready — Light</button>
           <button class="keepsake-btn dark" onclick="downloadKeepsake('dark')">⬇ Print-ready — Dark</button>
         </div>
+        <a class="support-link" id="support-link" href="#support" hidden>Saved. It's free, but you can pay what you like ↓</a>
       </div>
       </div>
     </div>
@@ -1683,6 +1694,22 @@
       <button class="share-btn" onclick="copyLink()">🔗 Copy link</button>
     </div>
     <div class="email-capture" id="email-capture" style="display:none"></div>
+
+    <!-- PAY WHAT YOU LIKE -->
+    <div class="support" id="support">
+      <h3>Was this worth something to you?</h3>
+      <p>The calculator and the posters are free. If you'd like to pay for them anyway, pick an amount. You don't get anything extra.</p>
+      <div class="support-amounts" id="support-amounts">
+        <button type="button" aria-pressed="false" onclick="chooseSupport(3, this)">$3</button>
+        <button type="button" aria-pressed="false" onclick="chooseSupport(5, this)">$5</button>
+        <button type="button" aria-pressed="false" onclick="chooseSupport(10, this)">$10</button>
+        <button type="button" aria-pressed="false" onclick="chooseSupport(null, this)">Other</button>
+      </div>
+      <div class="support-other" id="support-other" hidden>
+        <label>US$ <input id="support-custom" type="number" min="1" max="500" step="1" inputmode="decimal" value="7"></label>
+      </div>
+      <div id="support-pay" aria-live="polite"></div>
+    </div>
 
     <!-- HIDDEN SHARE CARD (captured by html2canvas) -->
     <div style="position:fixed;left:-9999px;top:0;width:600px;">
@@ -1812,10 +1839,10 @@ const CATEGORIES = [
 ];
 
 const WHATIF_SCENARIOS = [
-  { id:'social', label:'Cut social media by 30 min/day', delta:0.5, affiliate:'Try Opal screen-time focus app →', tip:'You could spend that time reading — enough for 18 extra books a year.' },
-  { id:'tv',     label:'Watch 1 fewer hour of TV daily', delta:1,   affiliate:'Try Audible free for 30 days →', tip:'Redirect this to a skill, side project, or connecting with people.' },
-  { id:'commute',label:'Work from home 2 days/week',     delta:0.4, affiliate:'Try Audible for your commute →', tip:'On the days you do commute, audiobooks or podcasts turn dead time into growth.' },
-  { id:'sleep',  label:'Optimise sleep (same quality, 30 min less)', delta:0.5, affiliate:'Try Calm sleep stories →', tip:'Better sleep quality, not less sleep, is the goal. Track with a sleep app.' },
+  { id:'social', label:'Cut social media by 30 min/day', delta:0.5, tip:'You could spend that time reading — enough for 18 extra books a year.' },
+  { id:'tv',     label:'Watch 1 fewer hour of TV daily', delta:1,   tip:'Redirect this to a skill, side project, or connecting with people.' },
+  { id:'commute',label:'Work from home 2 days/week',     delta:0.4, tip:'On the days you do commute, audiobooks or podcasts turn dead time into growth.' },
+  { id:'sleep',  label:'Optimise sleep (same quality, 30 min less)', delta:0.5, tip:'Better sleep quality, not less sleep, is the goal. Track with a sleep app.' },
 ];
 
 // ── STATE ─────────────────────────────────────────────────────────────
@@ -2030,7 +2057,6 @@ function buildWhatIf(vals) {
           <span id="wi-h-${sc.id}">${fmtHM(sc.delta)}/day</span>
         </div>
         <div class="whatif-desc" style="margin-top:0.4rem;">${sc.tip}</div>
-        <span class="affiliate-tag">${sc.affiliate}</span>
       </div>
       <div class="whatif-save">
         <div class="whatif-hours" id="wi-y-${sc.id}">${lifetimeYrs}</div>
@@ -2303,6 +2329,70 @@ function showToast(msg, duration = 2800) {
 // Record which share/download button was used. Never sends the visitor's calculator values.
 function trackAction(name, method) {
   try { gtag('event', name, { method: method, content_type: 'life_audit' }); } catch (e) {}
+  if (name === 'poster_download') document.getElementById('support-link').hidden = false;
+}
+
+// ── PAY WHAT YOU LIKE ─────────────────────────────────────────────────
+// PayPal's script loads only after someone picks an amount.
+const PAYPAL_CLIENT_ID = 'AXWeUeNiGnGt6i3UkSImVHYO14dZbk3XVyM79uq9GH92ZseT2XLonzVj_6VhpnepJfCLUgOHCCrm-fJi';
+let _paypalReady = null, _supportFixed = null, _supportShown = false;
+
+function loadPayPal() {
+  if (!_paypalReady) {
+    _paypalReady = new Promise((ok, fail) => {
+      const s = document.createElement('script');
+      s.src = `https://www.paypal.com/sdk/js?client-id=${PAYPAL_CLIENT_ID}&currency=USD`;
+      s.onload = ok;
+      s.onerror = () => { _paypalReady = null; s.remove(); fail(new Error('PayPal did not load')); };
+      document.head.appendChild(s);
+    });
+  }
+  return _paypalReady;
+}
+
+// The amount to charge, or null if the custom amount isn't valid
+function supportAmount() {
+  const n = _supportFixed !== null ? _supportFixed : parseFloat(document.getElementById('support-custom').value);
+  return n >= 1 && n <= 500 ? n.toFixed(2) : null;
+}
+
+function chooseSupport(amount, btn) {
+  _supportFixed = amount;
+  document.querySelectorAll('#support-amounts button').forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
+  document.getElementById('support-other').hidden = amount !== null;
+  try { gtag('event', 'support_choose', { method: amount === null ? 'other' : String(amount) }); } catch (e) {}
+  if (_supportShown) return; // the buttons read the current amount when pressed
+  _supportShown = true;
+  const box = document.getElementById('support-pay');
+  box.textContent = 'Loading PayPal…';
+  loadPayPal().then(() => {
+    box.textContent = '';
+    return paypal.Buttons({
+      style: { layout: 'vertical', shape: 'pill', label: 'pay' },
+      onClick: (data, actions) => {
+        if (supportAmount()) return actions.resolve();
+        showToast('Enter an amount from $1 to $500.');
+        return actions.reject();
+      },
+      createOrder: (data, actions) => actions.order.create({
+        purchase_units: [{ amount: { value: supportAmount(), currency_code: 'USD' }, description: 'Where Life Goes: pay what you like' }],
+        application_context: { shipping_preference: 'NO_SHIPPING' }
+      }),
+      onApprove: (data, actions) => actions.order.capture().then(d => {
+        const cap = (((d.purchase_units || [])[0] || {}).payments || {}).captures || [];
+        const paid = cap[0] && cap[0].amount ? parseFloat(cap[0].amount.value) : null;
+        try {
+          gtag('event', 'purchase', { transaction_id: data.orderID, value: paid || 0, currency: 'USD',
+            items: [{ item_id: 'pay_what_you_like', item_name: 'Pay what you like', price: paid || 0, quantity: 1 }] });
+        } catch (e) {}
+        document.getElementById('support').innerHTML = '<h3>Thank you.</h3><p>PayPal will email your receipt.</p>';
+      }),
+      onError: () => showToast('PayPal had a problem. Check your PayPal account before trying again.')
+    }).render('#support-pay');
+  }).catch(() => {
+    _supportShown = false;
+    box.textContent = 'PayPal didn\'t load. Pick an amount to try again.';
+  });
 }
 
 // Tag links so visits that come from a share show up as such in Analytics
